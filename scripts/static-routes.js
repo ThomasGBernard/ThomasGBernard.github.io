@@ -57,10 +57,14 @@ const index = fs.readFileSync(indexPath, "utf8");
 const italian = require("../src/i18n/it.json");
 fs.mkdirSync(path.join(BUILD, "it"), { recursive: true });
 
+const defaultDescription = index.match(
+  /<meta\s+name="description"\s+content="([^"]*)"/
+)[1];
+
 function writePage(page, lang, file) {
   const t = (text) => (lang === "it" ? italian[text] || text : text);
-  const url = (l) =>
-    `${SITE}${l === "it" ? "/it" : ""}/${page.canonical || page.route}`;
+  const slug = page.canonical !== undefined ? page.canonical : page.route;
+  const url = (l) => `${SITE}${l === "it" ? "/it" : ""}/${slug}`;
   let html = index
     .replace('<html lang="en">', `<html lang="${lang}">`)
     .replace(
@@ -75,9 +79,11 @@ function writePage(page, lang, file) {
     );
   html = setMeta(html, "property", "og:title", t(page.title));
   html = setMeta(html, "property", "og:url", url(lang));
-  if (page.description) {
-    html = setMeta(html, "name", "description", t(page.description));
-    html = setMeta(html, "property", "og:description", t(page.description));
+  const description =
+    page.description || (lang === "it" ? defaultDescription : undefined);
+  if (description) {
+    html = setMeta(html, "name", "description", t(description));
+    html = setMeta(html, "property", "og:description", t(description));
   }
   fs.writeFileSync(path.join(BUILD, file), html);
   console.log(`static page: ${file}`);
@@ -87,6 +93,7 @@ for (const page of routes) {
   writePage(page, "en", `${page.route}.html`);
   writePage(page, "it", `it/${page.route}.html`);
 }
-// /it/ itself
-const home = routes.find((r) => r.route === "home");
-writePage({ ...home, canonical: "" }, "it", "it/index.html");
+// The two roots, / and /it/
+const home = { ...routes.find((r) => r.route === "home"), canonical: "" };
+writePage(home, "en", "index.html");
+writePage(home, "it", "it/index.html");

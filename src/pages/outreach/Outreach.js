@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import React, { useState } from "react";
 import "./Outreach.css";
 import { outreachHeader, outreach, comicProject } from "../../portfolio";
@@ -120,7 +121,7 @@ export function OutreachContent(props) {
                   borderTop: `2px solid ${theme.highlight}`,
                 }}
               >
-                Science Communication through Arts
+                {t("Science Communication through Arts")}
               </h2>
             </Fade>
 
@@ -208,7 +209,7 @@ export function OutreachContent(props) {
                       <img
                         key={idx}
                         src={imgSrc}
-                        alt={`Aperçu BD case ${idx + 1}`}
+                        alt={`${t("Comic panel")} ${idx + 1}`}
                         onClick={() => setCurrentImageIndex(idx)}
                         className="comic-preview-thumbnail"
                         style={{
@@ -239,8 +240,10 @@ export function OutreachContent(props) {
                       fontSize: "0.95rem",
                     }}
                   >
-                    <i className="fas fa-external-link-alt"></i> Discover the
-                    complete comic on Djoune illustration's website →
+                    <i className="fas fa-external-link-alt"></i>{" "}
+                    {t(
+                      "Discover the complete comic on Djoune illustration's website →"
+                    )}
                   </a>
                 )}
               </div>
@@ -292,7 +295,7 @@ export function OutreachContent(props) {
           >
             <img
               src={images[currentImageIndex]}
-              alt={`BD Case ${currentImageIndex + 1}`}
+              alt={`${t("Comic panel")} ${currentImageIndex + 1}`}
               style={{
                 maxWidth: "100%",
                 maxHeight: "80vh",

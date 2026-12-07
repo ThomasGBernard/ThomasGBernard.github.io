@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import React from "react";
 import "../publications/Publications.css";
 import "./Portfolio.css";
@@ -56,7 +57,7 @@ function ProjectCard({ project, theme }) {
         )}
 
         {project.methods && project.methods.length > 0 && (
-          <ul className="project-case-methods" aria-label="Methods">
+          <ul className="project-case-methods" aria-label={t("Methods")}>
             {project.methods.map((m) => (
               <li
                 key={m}
@@ -87,7 +88,7 @@ function ProjectCard({ project, theme }) {
               rel="noopener noreferrer"
               style={{ color: theme.text }}
             >
-              <i className="fab fa-github"></i> Code on GitHub
+              <i className="fab fa-github"></i> {t("Code on GitHub")}
             </a>
           )}
         </div>
@@ -111,11 +112,14 @@ function Portfolio(props) {
           <p className="portfolio-intro" style={{ color: theme.secondaryText }}>
             {portfolioHeader.description}
           </p>
-          <nav className="portfolio-jump" aria-label="Sections of this page">
+          <nav
+            className="portfolio-jump"
+            aria-label={t("Sections of this page")}
+          >
             {[
-              ["#projects", "Projects"],
-              ["#research", "Research"],
-              ["#outreach", "Outreach"],
+              ["#projects", t("Projects")],
+              ["#research", t("Research")],
+              ["#outreach", t("Outreach")],
             ].map(([href, label]) => (
               <a
                 key={href}
@@ -166,14 +170,15 @@ function Portfolio(props) {
                 borderTop: `2px solid ${theme.highlight}`,
               }}
             >
-              Research
+              {t("Research")}
             </h2>
             <p
               className="portfolio-section-intro"
               style={{ color: theme.secondaryText }}
             >
-              Peer-reviewed publications in fluvial morphodynamics, lidar
-              processing and 2D hydraulics.
+              {t(
+                "Peer-reviewed publications in fluvial morphodynamics, lidar processing and 2D hydraulics."
+              )}
             </p>
             {publicationsHeader.scholarLink && (
               <div style={{ textAlign: "center", marginBottom: "30px" }}>
@@ -184,8 +189,8 @@ function Portfolio(props) {
                   className="portfolio-scholar"
                   style={{ backgroundColor: theme.text, color: theme.body }}
                 >
-                  <i className="fas fa-graduation-cap"></i> View Google Scholar
-                  Profile
+                  <i className="fas fa-graduation-cap"></i>{" "}
+                  {t("View Google Scholar Profile")}
                 </a>
               </div>
             )}
@@ -241,7 +246,7 @@ function Portfolio(props) {
                         fontWeight: "bold",
                       }}
                     >
-                      Read Paper →
+                      {t("Read Paper →")}
                     </a>
                   )}
                 </div>

@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import React, { Component } from "react";
 import "./Certifications.css";
 import { Fade } from "react-reveal";
@@ -12,7 +13,7 @@ class Certifications extends Component {
         <div className="certs-header-div">
           <Fade bottom duration={2000} distance="20px">
             <h1 className="certs-header" style={{ color: theme.text }}>
-              Certifications
+              {t("Certifications")}
             </h1>
           </Fade>
         </div>

@@ -1,3 +1,4 @@
+import { lang } from "../../i18n";
 import React from "react";
 import { Helmet } from "react-helmet";
 import {
@@ -62,6 +63,7 @@ function SeoHeader() {
   };
   return (
     <Helmet>
+      <html lang={lang} />
       <title>{seo.title}</title>
       <meta name="description" content={seo.description} />
       <meta property="og:title" content={seo?.og?.title} />

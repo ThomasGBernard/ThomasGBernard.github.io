@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import React from "react";
 import { Link } from "react-router-dom";
 import "./Greeting.css";
@@ -49,7 +50,7 @@ export default function Greeting(props) {
                   border: "solid 1px #ffffff",
                 }}
               >
-                See my services
+                {t("See my services")}
               </Link>
               <Link
                 to="/contact"
@@ -60,7 +61,7 @@ export default function Greeting(props) {
                   border: "solid 1px #ffffff",
                 }}
               >
-                Get in touch
+                {t("Get in touch")}
               </Link>
             </div>
             <SocialMedia theme={theme} />

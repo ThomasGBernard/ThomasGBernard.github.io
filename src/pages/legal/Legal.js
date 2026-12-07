@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import React from "react";
 import "./Legal.css";
 import { legalPages } from "../../portfolio";
@@ -20,7 +21,7 @@ export default function Legal(props) {
           {legalPages.title}
         </h1>
         <p className="legal-updated" style={{ color: theme.secondaryText }}>
-          Last updated: {legalPages.updated}
+          {t("Last updated:")} {legalPages.updated}
         </p>
         {parts.map((part) => (
           <section className="legal-part" id={part.id} key={part.id}>

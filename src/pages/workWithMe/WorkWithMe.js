@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "./WorkWithMe.css";
@@ -75,7 +76,7 @@ export default function WorkWithMe(props) {
         setStatus("error");
       }
     } catch (err) {
-      setServerMessage(err.message || "Network error");
+      setServerMessage(err.message || t("Network error"));
       setStatus("error");
     }
   };
@@ -86,7 +87,7 @@ export default function WorkWithMe(props) {
     borderColor: theme.secondaryText,
   };
   const mailto = `mailto:${workWithMe.email}?subject=${encodeURIComponent(
-    "Website enquiry"
+    t("Website enquiry")
   )}`;
 
   return (
@@ -110,7 +111,7 @@ export default function WorkWithMe(props) {
               {workWithMe.successText}
             </p>
             <Link to="/services" style={{ color: theme.imageHighlight }}>
-              Back to services →
+              {t("Back to services →")}
             </Link>
           </div>
         ) : (
@@ -121,7 +122,7 @@ export default function WorkWithMe(props) {
           >
             <div className="wwm-row">
               <label style={{ color: theme.text }}>
-                Name *
+                {t("Name *")}
                 <input
                   type="text"
                   required
@@ -132,7 +133,7 @@ export default function WorkWithMe(props) {
                 />
               </label>
               <label style={{ color: theme.text }}>
-                Email *
+                {t("Email *")}
                 <input
                   type="email"
                   required
@@ -145,7 +146,7 @@ export default function WorkWithMe(props) {
             </div>
 
             <label style={{ color: theme.text }}>
-              Company / organisation
+              {t("Company / organisation")}
               <input
                 type="text"
                 autoComplete="organization"
@@ -156,7 +157,7 @@ export default function WorkWithMe(props) {
             </label>
 
             <label style={{ color: theme.text }}>
-              Service you are interested in *
+              {t("Service you are interested in *")}
               <select
                 required
                 value={fields.service}
@@ -164,7 +165,7 @@ export default function WorkWithMe(props) {
                 style={inputStyle}
               >
                 <option value="" disabled>
-                  Choose a service
+                  {t("Choose a service")}
                 </option>
                 {serviceOptions.map((opt) => (
                   <option key={opt} value={opt}>
@@ -175,11 +176,13 @@ export default function WorkWithMe(props) {
             </label>
 
             <label style={{ color: theme.text }}>
-              Message *
+              {t("Message *")}
               <textarea
                 required
                 rows={7}
-                placeholder="Your site or dataset, what you need to find out, and any deadline."
+                placeholder={t(
+                  "Your site or dataset, what you need to find out, and any deadline."
+                )}
                 value={fields.message}
                 onChange={update("message")}
                 style={inputStyle}
@@ -210,18 +213,20 @@ export default function WorkWithMe(props) {
               <span>
                 {workWithMe.privacyNote}{" "}
                 <Link to="/legal" style={{ color: theme.imageHighlight }}>
-                  Terms & Privacy
+                  {t("Terms & Privacy")}
                 </Link>
               </span>
             </label>
 
             {status === "error" && (
               <p className="wwm-error" role="alert">
-                Sorry, the message could not be sent. Please try again, or write
-                to me directly at <a href={mailto}>{workWithMe.email}</a>.
+                {t(
+                  "Sorry, the message could not be sent. Please try again, or write to me directly at"
+                )}{" "}
+                <a href={mailto}>{workWithMe.email}</a>.
                 {serverMessage && (
                   <span className="wwm-error-detail">
-                    Details: {serverMessage}
+                    {t("Details:")} {serverMessage}
                   </span>
                 )}
               </p>
@@ -237,11 +242,11 @@ export default function WorkWithMe(props) {
                 border: `solid 1px ${theme.text}`,
               }}
             >
-              {status === "sending" ? "Sending…" : "Send message"}
+              {status === "sending" ? t("Sending…") : t("Send message")}
             </button>
 
             <p className="wwm-alt" style={{ color: theme.secondaryText }}>
-              Prefer email? Write to{" "}
+              {t("Prefer email? Write to")}{" "}
               <a href={mailto} style={{ color: theme.imageHighlight }}>
                 {workWithMe.email}
               </a>

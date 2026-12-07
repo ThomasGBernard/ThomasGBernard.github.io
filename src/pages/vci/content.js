@@ -1,3 +1,4 @@
+import { localize } from "../../i18n";
 // Texts of the /vci page, kept out of the JSX so they can move to an i18n layer
 // when the Italian version of the site arrives.
 const vciContent = {
@@ -51,4 +52,4 @@ const vciContent = {
   },
 };
 
-export default vciContent;
+export default localize(vciContent);

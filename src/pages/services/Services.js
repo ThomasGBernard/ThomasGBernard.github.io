@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import React from "react";
 import { Link } from "react-router-dom";
 import "./Services.css";
@@ -69,7 +70,7 @@ function ServiceCard({ service, theme }) {
             className="service-diagnosis-label"
             style={{ color: theme.imageHighlight }}
           >
-            The question I answer
+            {t("The question I answer")}
           </span>
           {service.diagnosis}
         </div>
@@ -77,7 +78,7 @@ function ServiceCard({ service, theme }) {
 
       <div className="service-columns">
         <div>
-          <h4 style={{ color: theme.text }}>What you receive</h4>
+          <h4 style={{ color: theme.text }}>{t("What you receive")}</h4>
           <ul style={{ color: theme.secondaryText }}>
             {service.deliverables.map((d, i) => (
               <li key={i}>{d}</li>
@@ -85,7 +86,7 @@ function ServiceCard({ service, theme }) {
           </ul>
         </div>
         <div>
-          <h4 style={{ color: theme.text }}>What I need from you</h4>
+          <h4 style={{ color: theme.text }}>{t("What I need from you")}</h4>
           <ul style={{ color: theme.secondaryText }}>
             {service.inputs.map((d, i) => (
               <li key={i}>{d}</li>
@@ -174,7 +175,7 @@ function Services(props) {
                     style={{ color: theme.secondaryText }}
                   >
                     <strong style={{ color: theme.text }}>
-                      Applications:{" "}
+                      {t("Applications:")}{" "}
                     </strong>
                     {item.applications}
                   </p>

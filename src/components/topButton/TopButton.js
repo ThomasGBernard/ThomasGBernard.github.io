@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import React from "react";
 import "./TopButton.css";
 
@@ -55,7 +56,7 @@ export default function TopButton({ theme }) {
         backgroundColor: theme.text,
         border: `solid 1px ${theme.text}`,
       }}
-      title="Go up"
+      title={t("Go up")}
       onMouseEnter={() => onMouseEnter(theme.text, theme.body)}
       onMouseLeave={() => onMouseLeave(theme.body, theme.text)}
     >

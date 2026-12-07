@@ -1,3 +1,4 @@
+import { basename } from "../i18n";
 import React, { Component } from "react";
 import { Route, Switch, BrowserRouter, Redirect } from "react-router-dom";
 import Home from "../pages/home/HomeComponent";
@@ -35,7 +36,7 @@ export default class Main extends Component {
   }
   render() {
     return (
-      <BrowserRouter basename="/">
+      <BrowserRouter basename={basename}>
         <Switch>
           <Route
             path="/"

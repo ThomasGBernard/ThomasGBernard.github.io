@@ -1,4 +1,5 @@
 /* Change this file to get your personal Porfolio */
+import { localize, t } from "./i18n";
 
 // Website related settings
 const settings = {
@@ -917,7 +918,7 @@ const legalPages = {
       {
         heading: "What this website collects",
         text:
-          'This website has no user accounts and no analytics or advertising cookies. The only personal data it collects is what you choose to send through the "Work with me" form: your name, email address, organisation, the service you are interested in and your message.',
+          'This website has no user accounts and no analytics or advertising cookies. If you switch language, your choice is saved in your own browser. The only personal data it collects is what you choose to send through the "Work with me" form: your name, email address, organisation, the service you are interested in and your message.',
       },
       {
         heading: "Hosting and external resources",
@@ -964,8 +965,9 @@ const servicesProcess = {
   ],
 };
 
-const servicesScopeNote =
-  "I deliver my own technical analyses: river monitoring, trajectory diagnoses and 2D flood modelling. Where national rules require a licensed professional to sign a permit document (in Italy, an engineer or geologist registered with the Ordine; in Ticino, a professional registered with OTIA), I work alongside that professional, who signs it.";
+const servicesScopeNote = t(
+  "I deliver my own technical analyses: river monitoring, trajectory diagnoses and 2D flood modelling. Where national rules require a licensed professional to sign a permit document (in Italy, an engineer or geologist registered with the Ordine; in Ticino, a professional registered with OTIA), I work alongside that professional, who signs it."
+);
 
 // "Work with me" page: enquiry form sent to my inbox through FormSubmit
 // (formsubmit.co). The first message sent triggers an activation email to
@@ -1013,6 +1015,35 @@ const contactPageData = {
     subtitle: "",
   },
 };
+
+// Italian version: translations live in src/i18n/it.json
+[
+  seo,
+  greeting,
+  degrees,
+  certifications,
+  experience,
+  publications,
+  publicationsHeader,
+  outreach,
+  outreachHeader,
+  comicProject,
+  portfolioHeader,
+  toolboxProjects,
+  servicesHeader,
+  services,
+  serviceHighlightsHeader,
+  servicesProcess,
+  servicesStandalone,
+  contactPageData,
+  homeServices,
+  whyMe,
+  footerData,
+  legalPages,
+  about,
+  selectedWork,
+  workWithMe,
+].forEach(localize);
 
 export {
   settings,

@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import React, { Component } from "react";
 import "./DegreeCard.css";
 import { Fade, Flip } from "react-reveal";
@@ -65,7 +66,7 @@ class DegreeCard extends Component {
                     style={{ backgroundColor: theme.headerColor }}
                   >
                     <p className="btn" style={{ color: theme.text }}>
-                      Visit Website
+                      {t("Visit Website")}
                     </p>
                   </div>
                 </a>

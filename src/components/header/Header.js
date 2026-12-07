@@ -1,3 +1,4 @@
+import { t, lang, otherLanguageUrl, rememberLanguage } from "../../i18n";
 import React, { Component } from "react";
 import "./Header.css";
 import { Fade } from "react-reveal";
@@ -41,7 +42,7 @@ class Header extends Component {
                   border: `1px solid ${theme.text}`,
                 }}
               >
-                Work with me
+                {t("Work with me")}
               </NavLink>
               <input className="menu-btn" type="checkbox" id="menu-btn" />
               <label className="menu-icon" htmlFor="menu-btn">
@@ -59,7 +60,7 @@ class Header extends Component {
                     }
                     onMouseOut={(event) => onMouseOut(event)}
                   >
-                    Home
+                    {t("Home")}
                   </NavLink>
                 </li>
                 <li>
@@ -73,7 +74,7 @@ class Header extends Component {
                     }
                     onMouseOut={(event) => onMouseOut(event)}
                   >
-                    Services
+                    {t("Services")}
                   </NavLink>
                 </li>
                 <li>
@@ -87,7 +88,7 @@ class Header extends Component {
                     }
                     onMouseOut={(event) => onMouseOut(event)}
                   >
-                    Portfolio
+                    {t("Portfolio")}
                   </NavLink>
                 </li>
                 <li>
@@ -101,7 +102,7 @@ class Header extends Component {
                     }
                     onMouseOut={(event) => onMouseOut(event)}
                   >
-                    About
+                    {t("About")}
                   </NavLink>
                 </li>
                 {/*<li>
@@ -139,8 +140,25 @@ class Header extends Component {
                     }
                     onMouseOut={(event) => onMouseOut(event)}
                   >
-                    Contact
+                    {t("Contact")}
                   </NavLink>
+                </li>
+                <li>
+                  <a
+                    href={otherLanguageUrl()}
+                    hrefLang={lang === "it" ? "en" : "it"}
+                    lang={lang === "it" ? "en" : "it"}
+                    onClick={() =>
+                      rememberLanguage(lang === "it" ? "en" : "it")
+                    }
+                    style={{ color: theme.text }}
+                    onMouseEnter={(event) =>
+                      onMouseEnter(event, theme.highlight)
+                    }
+                    onMouseOut={(event) => onMouseOut(event)}
+                  >
+                    {lang === "it" ? "English" : "Italiano"}
+                  </a>
                 </li>
                 <li className="header-cta-item">
                   <NavLink
@@ -153,7 +171,7 @@ class Header extends Component {
                       border: `1px solid ${theme.text}`,
                     }}
                   >
-                    Work with me
+                    {t("Work with me")}
                   </NavLink>
                 </li>
               </ul>

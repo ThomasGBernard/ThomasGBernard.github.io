@@ -88,6 +88,20 @@
           );
         }
       })(window.location);
+
+      // Italian browsers are sent to the Italian version under /it/,
+      // unless the visitor chose English with the language link.
+      (function (l) {
+        if (/^\/it(\/|$)/.test(l.pathname)) return;
+        var choice = null;
+        try {
+          choice = window.localStorage.getItem("lang");
+        } catch (e) {}
+        var browser = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+        if (choice === "it" || (!choice && /^it\b/i.test(browser))) {
+          l.replace("/it" + l.pathname + l.search + l.hash);
+        }
+      })(window.location);
     </script>
   </head>
   <body>

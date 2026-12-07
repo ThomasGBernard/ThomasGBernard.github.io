@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import React, { Component } from "react";
 import Header from "../../components/header/Header";
 import Footer from "../../components/footer/Footer";
@@ -55,7 +56,7 @@ class Contact extends Component {
                 <SocialMedia theme={theme} />
                 <div className="resume-btn-div">
                   <Button
-                    text="Download my resume (PDF)"
+                    text={t("Download my resume (PDF)")}
                     href={greeting.resumeLink}
                     newTab={true}
                     theme={theme}
@@ -100,7 +101,7 @@ class Contact extends Component {
                 </p>
                 <div className="address-btn-div">
                   <Button
-                    text="Visit on Google Maps"
+                    text={t("Visit on Google Maps")}
                     newTab={true}
                     href={addressSection.location_map_link}
                     theme={theme}

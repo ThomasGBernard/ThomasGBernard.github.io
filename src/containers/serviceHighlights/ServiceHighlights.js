@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import React from "react";
 import { Link } from "react-router-dom";
 import "./ServiceHighlights.css";
@@ -24,14 +25,14 @@ export default function ServiceHighlights(props) {
         </p>
         <div className="highlights-flow" style={{ color: theme.text }}>
           <span className="flow-step">
-            <i className="fas fa-circle-question"></i> Your question
+            <i className="fas fa-circle-question"></i> {t("Your question")}
           </span>
           <i
             className="fas fa-arrow-right flow-arrow"
             style={{ color: theme.imageHighlight }}
           ></i>
           <span className="flow-step">
-            <i className="fas fa-database"></i> Data & models
+            <i className="fas fa-database"></i> {t("Data & models")}
           </span>
           <i
             className="fas fa-arrow-right flow-arrow"
@@ -41,7 +42,7 @@ export default function ServiceHighlights(props) {
             className="flow-step flow-step-strong"
             style={{ backgroundColor: theme.text, color: theme.body }}
           >
-            <i className="fas fa-circle-check"></i> Clear answer
+            <i className="fas fa-circle-check"></i> {t("Clear answer")}
           </span>
         </div>
       </Fade>
@@ -71,7 +72,7 @@ export default function ServiceHighlights(props) {
                   className="highlight-diagnosis-label"
                   style={{ color: theme.imageHighlight }}
                 >
-                  The question I answer
+                  {t("The question I answer")}
                 </span>
                 {service.diagnosis}
               </div>
@@ -90,7 +91,7 @@ export default function ServiceHighlights(props) {
               className="highlights-standalone-label"
               style={{ color: theme.text }}
             >
-              {servicesStandalone.title}, beyond rivers:
+              {servicesStandalone.title}, {t("beyond rivers:")}
             </span>
             <span className="highlights-standalone-items">
               {servicesStandalone.items.map((item) => (
@@ -121,7 +122,7 @@ export default function ServiceHighlights(props) {
           className="highlights-more-link"
           style={{ color: theme.text }}
         >
-          See all services and how I work →
+          {t("See all services and how I work →")}
         </Link>
       </div>
     </div>

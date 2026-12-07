@@ -4,8 +4,10 @@
   "version": "0.1.0",
   "homepage": "https://ThomasGBernard.github.io",
   "scripts": {
+    "prebuild": "node scripts/check-i18n.js",
     "build": "react-scripts --openssl-legacy-provider build",
     "postbuild": "node scripts/static-routes.js",
+    "check-i18n": "node scripts/check-i18n.js",
     "predeploy": "npm run build",
     "deploy": "gh-pages -b main -d build",
     "eject": "react-scripts eject",

@@ -93,6 +93,14 @@ function ServiceCard({ service, theme }) {
           </ul>
         </div>
       </div>
+
+      {service.link && (
+        <p>
+          <Link to={service.link.to} style={{ color: theme.text }}>
+            {service.link.label}
+          </Link>
+        </p>
+      )}
     </div>
   );
 }

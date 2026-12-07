@@ -31,6 +31,12 @@ const routes = [
       "River change monitoring from repeat lidar, hydromorphological trajectory diagnosis and hydraulic compatibility studies for river restoration and flood risk projects in Italy, France and Switzerland.",
   },
   {
+    route: "vci",
+    title: "Hydraulic Compatibility Studies (VCI) | Thomas Bernard",
+    description:
+      "Diagnosis, safety level notes and hydraulic compatibility studies for projects in flood-prone areas under the Eastern Alps PGRA.",
+  },
+  {
     route: "work-with-me",
     title: "Work with me | Thomas Bernard, Alpine Hydromorphology",
     description:

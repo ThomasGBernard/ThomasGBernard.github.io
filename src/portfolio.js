@@ -701,6 +701,7 @@ const services = [
     title: "Hydraulic Compatibility Studies (Italy)",
     tagline:
       "2D flood modelling for the hydraulic compatibility study (VCI) your project needs under the flood risk management plan (PGRA).",
+    link: { to: "/vci", label: "See the offer →" },
     diagnosis:
       "Is your project compatible with the flood hazard, and what must change to make it so?",
     status: { label: "Available now", available: true },
@@ -808,6 +809,7 @@ const homeServices = [
     title: "Hydraulic Compatibility Studies (Italy)",
     tagline:
       "2D flood modelling and reports for the VCI under the PGRA, with the registered engineer who signs the study.",
+    link: { to: "/vci", label: "See the offer →" },
     diagnosis:
       "Is your project compatible with the flood hazard, and what must change?",
   },

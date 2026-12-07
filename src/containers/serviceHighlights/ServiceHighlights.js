@@ -50,7 +50,7 @@ export default function ServiceHighlights(props) {
         {homeServices.map((service) => (
           <Fade bottom duration={1000} distance="20px" key={service.id}>
             <Link
-              to="/services"
+              to={service.link ? service.link.to : "/services"}
               className="highlight-card"
               style={{
                 backgroundColor: theme.compImgHighlight,

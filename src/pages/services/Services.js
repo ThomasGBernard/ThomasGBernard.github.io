@@ -7,7 +7,6 @@ import {
   services,
   servicesProcess,
   servicesScopeNote,
-  servicesStandalone,
 } from "../../portfolio";
 import Header from "../../components/header/Header";
 import Footer from "../../components/footer/Footer";
@@ -135,55 +134,6 @@ function Services(props) {
             </Fade>
           ))}
         </div>
-
-        {/* ================= STAND-ALONE WORK ================= */}
-        {servicesStandalone && (
-          <Fade bottom duration={1000} distance="20px">
-            <h2
-              className="services-section-title"
-              style={{
-                color: theme.text,
-                borderTop: `2px solid ${theme.highlight}`,
-              }}
-            >
-              {servicesStandalone.title}
-            </h2>
-            <p
-              className="services-standalone-intro"
-              style={{ color: theme.secondaryText }}
-            >
-              {servicesStandalone.text}
-            </p>
-            <div className="services-standalone-grid">
-              {servicesStandalone.items.map((item) => (
-                <div
-                  className="standalone-card"
-                  key={item.title}
-                  style={{
-                    backgroundColor: theme.compImgHighlight,
-                    borderTop: `4px solid ${theme.highlight}`,
-                  }}
-                >
-                  <i
-                    className={`${item.icon} standalone-icon`}
-                    style={{ color: theme.text }}
-                  ></i>
-                  <h3 style={{ color: theme.text }}>{item.title}</h3>
-                  <p style={{ color: theme.secondaryText }}>{item.text}</p>
-                  <p
-                    className="standalone-applications"
-                    style={{ color: theme.secondaryText }}
-                  >
-                    <strong style={{ color: theme.text }}>
-                      {t("Applications:")}{" "}
-                    </strong>
-                    {item.applications}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </Fade>
-        )}
 
         {/* ================= HOW I WORK ================= */}
         <Fade bottom duration={1000} distance="20px">

@@ -9,7 +9,6 @@ import Contact from "../pages/contact/ContactComponent";
 import Projects from "../pages/projects/Projects";
 import Services from "../pages/services/Services";
 import Legal from "../pages/legal/Legal";
-import Vci from "../pages/vci/Vci";
 import WorkWithMe from "../pages/workWithMe/WorkWithMe";
 import { settings } from "../portfolio.js";
 import Error404 from "../pages/errors/error404/Error";
@@ -56,10 +55,6 @@ export default class Main extends Component {
           <Route
             path="/services"
             render={(props) => <Services {...props} theme={this.props.theme} />}
-          />
-          <Route
-            path="/vci"
-            render={(props) => <Vci {...props} theme={this.props.theme} />}
           />
           <Route
             path="/work-with-me"

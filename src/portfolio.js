@@ -8,13 +8,12 @@ const settings = {
 
 //SEO Related settings
 const seo = {
-  title:
-    "Thomas Bernard | Alpine Hydromorphology, River Restoration & Flood Risk",
+  title: "Thomas Bernard, Geomorphologist | Flood Modelling & Natural Hazards",
   description:
-    "Alpine hydromorphologist based in Trento, Italy. River change and sediment budgets from repeat lidar, hydromorphological trajectory diagnosis and 2D flood modelling for river restoration and flood risk projects in Italy, France and Switzerland.",
+    "Alpine geomorphologist based in Trento, Italy. Flood and sediment transport modelling, topographic change detection and lidar processing for natural hazards in rivers and mountains, in Italy, France and Switzerland.",
   og: {
     title:
-      "Thomas Bernard | Alpine Hydromorphology, River Restoration & Flood Risk",
+      "Thomas Bernard, Geomorphologist | Flood Modelling & Natural Hazards",
     type: "website",
     url: "https://thomasgbernard.github.io/",
   },
@@ -22,15 +21,16 @@ const seo = {
 
 //Home Page
 const greeting = {
-  title: "Alpine Hydromorphology for River Restoration & Flood Risk",
+  title: "Alpine Geomorphologist",
   logo_name: "Thomas Bernard, PhD",
-  nickname: "",
+  nickname:
+    "Flood and sediment transport modelling, change detection and remote sensing for natural hazards in rivers and mountains",
   subTitle:
-    "I model how rivers and sediment move, from repeat lidar surveys and 2D hydraulics, so restoration and flood projects work with the river, not against it. You get a clear diagnosis: how the reach has changed, where it is heading, and what to do next.",
+    "PhD. I model floods and sediment, measure topographic change and process lidar and photogrammetric data, to assess flood, erosion and landslide hazards. You get maps and figures you can act on, with their uncertainty.",
   // Shown under the hero text: makes the international scope explicit
   international: {
     text:
-      "Based in Trento, Italy · Alpine rivers in Italy, France and Switzerland (Ticino, Romandy)",
+      "Based in Trento, Italy · Rivers and mountains in Italy, France and Switzerland (Ticino, Romandy)",
     languages: ["English", "Français", "Italiano"],
   },
   // PDF stored in public/ so it is served at the root of the site
@@ -284,7 +284,7 @@ const experience = {
   title: "Experience",
   subtitle: "Research and professional experience",
   description:
-    "I started in research at the University of Rennes, where I completed a PhD on repeat airborne lidar and hydraulic simulation, then worked as a geospatial and lidar data specialist. As a post-doctoral researcher in hydromorphology at the University of Trento, I managed an applied research project on river morphodynamics. In 2026 I carried out 2D flood modelling for a hydraulic compatibility assessment with Vesta Energy. I now bring that science to river restoration and flood risk projects across the Alps.",
+    "I started in research at the University of Rennes, where I completed a PhD on repeat airborne lidar and hydraulic simulation, then worked as a geospatial and lidar data specialist. As a post-doctoral researcher in hydromorphology at the University of Trento, I managed an applied research project on river morphodynamics. In 2026 I carried out 2D flood modelling for a hydraulic compatibility assessment with Vesta Energy. I now bring that science to natural hazard, river and mountain projects across the Alps.",
   header_image_path: "experience.svg",
   heroImageAlt: "Alpine mountain panorama",
   heroImageCaption: "", // e.g. "Dolomites, Italy" (shown in the banner corner)
@@ -365,11 +365,11 @@ const experience = {
 // About page (merges the former Experience and Education pages)
 const about = {
   title: "About",
-  subtitle: "Alpine hydromorphologist, PhD",
+  subtitle: "Alpine geomorphologist, PhD",
   description:
-    "Rivers move. On the Po, the riverbed has dropped by more than 6 metres in places, leaving bridge foundations exposed, because sediment was left out of the picture. I spent eight years studying how rivers move: a PhD in Rennes on repeat lidar and 2D hydraulics, lidar processing at Géosciences Rennes, then a post-doc in Trento on the morphodynamics of gravel-bed rivers. In 2026 my first hydraulic compatibility study received a favourable opinion from the Eastern Alps District Basin Authority. Today I help basin authorities, river managers and engineering firms understand how their river works before they act on it.",
+    "Rivers move. On the Po, the riverbed has dropped by more than 6 metres in places, leaving bridge foundations exposed, because sediment was left out of the picture. I spent eight years studying how rivers and slopes move: a PhD in Rennes on repeat lidar and 2D hydraulics, lidar processing at Géosciences Rennes, then a post-doc in Trento on the morphodynamics of gravel-bed rivers. In 2026 my first hydraulic compatibility study received a favourable opinion from the Eastern Alps District Basin Authority. Today I help basin authorities, river managers, local administrations and engineering firms measure and model flood, erosion and landslide hazards before they act.",
   languagesText:
-    "Based in Trento, working in English, French and Italian for river projects in Italy, France and Switzerland.",
+    "Based in Trento, working in English, French and Italian for river and mountain projects in Italy, France and Switzerland.",
   experienceTitle: "Experience",
   educationTitle: "Education",
 };
@@ -591,7 +591,7 @@ const toolboxProjects = {
 const selectedWork = {
   title: "Selected work",
   description:
-    "A few examples of what repeat surveys and 2D hydraulics can tell you about a river.",
+    "A few examples of what repeat surveys and numerical modelling can tell you about rivers and mountains.",
   moreLink: { text: "See the full portfolio →", to: "/portfolio" },
   data: [
     {
@@ -615,7 +615,7 @@ const selectedWork = {
       tag: "Case study · Method demo, USA",
       title: "Sediment budget from repeat lidar, with uncertainty",
       text:
-        "The workflow behind my river monitoring service, tested on the 2014 Oso landslide: 3.94 Mm³ left the source area, consistent with the USGS estimate.",
+        "The workflow behind my change detection service, tested on the 2014 Oso landslide: 3.94 Mm³ left the source area, consistent with the USGS estimate.",
       link: "/oso/index.html",
       linkText: "Open the interactive case study",
     },
@@ -639,8 +639,8 @@ const selectedWork = {
 const servicesHeader = {
   title: "Services",
   description:
-    "Rivers move, and projects that ignore it often fail: beds incise, banks erode, restored reaches fill in. I turn repeat surveys, historical records and 2D hydraulics into a diagnosis of how your river works: how it has changed, where it is heading, and what to do next. For restoration and flood risk projects in Italy, France and Switzerland, in English, French or Italian.",
-  ctaTitle: "Have a river reach, a project or a dataset in mind?",
+    "Floods, bank erosion, landslides and rockfalls reshape Alpine valleys. I model water and sediment, measure how the terrain changes and turn lidar and photogrammetric data into maps and figures you can act on, with their uncertainty. For natural hazard, river and mountain projects in Italy, France and Switzerland, in English, French or Italian.",
+  ctaTitle: "Have a site, a river reach or a dataset in mind?",
   ctaText:
     "Send me a short description and what data you have. I will reply within two working days with a first assessment.",
   ctaButton: "Discuss your project",
@@ -648,52 +648,27 @@ const servicesHeader = {
 
 const services = [
   {
-    id: "river-monitoring",
-    icon: "fas fa-layer-group",
-    title: "River Change Monitoring from Repeat Lidar",
+    id: "flood-sediment-modelling",
+    icon: "fas fa-house-flood-water",
+    title: "Flood & Sediment Transport Modelling",
     tagline:
-      "How your river reach is changing: active width, bed mobility, erosion and deposition, with their uncertainty.",
+      "Where the water goes, how deep and how fast, and where the bed erodes or fills.",
     diagnosis:
-      "Is the reach eroding, aggrading or stable, where, and how fast? Is it real change or survey noise?",
+      "What is exposed in a flood, and how will sediment change the picture?",
     status: { label: "Available now", available: true },
     problem:
-      "Restoration works, gravel extraction, a flood or a change in dam operation: you need to know how the river responds. I compare repeat lidar, drone or photogrammetric surveys of the same reach, separate real change from survey error, and translate it into indicators river managers use. On surveys you already own, or with a lidar acquisition partner for a monitoring programme.",
+      "A site, a road, a village or a river reach exposed to floods: you need to know what happens during an event. I build 2D hydraulic models (HEC-RAS) of flood scenarios and 1D or 2D sediment transport simulations of how the bed responds. My research covers 2D hydraulic simulation on lidar topography (JGR Earth Surface, 2022), the GraphFlood algorithm (Earth Surface Dynamics, 2024) and sediment transport in gravel-bed rivers (Geomorphology, 2026).",
     deliverables: [
-      "Terrain models co-registered on stable areas, and elevation-change maps with a level of detection, so survey noise is not mistaken for real change",
-      "Erosion, deposition and net volumes per river segment, with uncertainty",
-      "Hydromorphological indicators: active width and bed mobility",
-      "Sediment budget of the reach where the survey dates allow it",
-      "Report on active processes, hotspots and what to monitor next, with metadata so the next survey is analysed the same way",
+      "Hydraulic-grade terrain model, with channels and structures",
+      "Flood extent, depth, velocity and hazard maps for the scenarios you need",
+      "Sediment transport simulations: areas of bed erosion and deposition",
+      "Before-and-after comparison of a project or works",
+      "Report with assumptions, calibration and limits of the results",
     ],
     inputs: [
-      "Two or more surveys of the reach (LAS/LAZ point clouds or DTMs)",
-      "Survey reports or control-point accuracy, if available",
-      "The reach to analyse and the floods or works between surveys, if known",
-    ],
-  },
-  {
-    id: "trajectory-diagnosis",
-    icon: "fas fa-route",
-    title: "Hydromorphological Trajectory Diagnosis",
-    tagline:
-      "How the reach got where it is today, where it is heading, and where restoration will pay off.",
-    diagnosis:
-      "What drives the evolution of the reach, and which actions will give the river room to recover?",
-    status: { label: "Available now", available: true },
-    problem:
-      "Before deciding where to restore, you need to understand the river's past: narrowing, incision, loss of braiding, disconnected floodplains. I reconstruct the trajectory of the reach from lidar, historical aerial photographs, long profiles and historical maps, identify the causes (sediment deficit, embankments, extraction, dams) and map the sectors with restoration potential, ranked by priority. Under the EU Nature Restoration Regulation, national plans must reconnect rivers and restore the natural functions of their floodplains: this diagnosis shows where such measures will work.",
-    deliverables: [
-      "Trajectory of the reach over decades: planform, active width and bed elevation",
-      "Causes of change and current trend (incision, narrowing, recovery)",
-      "Map of sectors with restoration potential and a prioritised list of actions",
-      "For Italian reaches, an assessment structured on the ISPRA IDRAIM method, the national framework used for river management plans and the national nature restoration plan",
-      "Optional sediment budget, from existing measurements or a field campaign",
-      "Report written for decision makers and for the project team",
-    ],
-    inputs: [
-      "The reach and its management context",
-      "Any lidar, historical photographs or maps, long profiles and past studies you hold",
-      "Known works, gravel extraction and dams upstream",
+      "The site or reach and the question to answer",
+      "Terrain data (lidar or DTM) and bathymetry, if available",
+      "Design discharges or flow records, and sediment data, if available",
     ],
   },
   {
@@ -702,7 +677,6 @@ const services = [
     title: "Hydraulic Compatibility Studies (Italy)",
     tagline:
       "2D flood modelling for the hydraulic compatibility study (VCI) your project needs under the flood risk management plan (PGRA).",
-    link: { to: "/vci", label: "See the offer →" },
     diagnosis:
       "Is your project compatible with the flood hazard, and what must change to make it so?",
     status: { label: "Available now", available: true },
@@ -722,87 +696,69 @@ const services = [
     ],
   },
   {
-    id: "restoration-scenarios",
-    icon: "fas fa-diagram-project",
-    title: "Restoration Scenarios & Flood Risk Modelling",
+    id: "change-detection",
+    icon: "fas fa-mountain",
+    title: "Topographic Change Detection",
     tagline:
-      "Two or three restoration scenarios compared with 2D hydro-morphodynamic modelling.",
+      "Erosion, deposition, landslides and rockfalls measured between repeat surveys, with their uncertainty.",
     diagnosis:
-      "Which scenario gives the river room to recover while keeping flood risk under control?",
-    status: { label: "From 2028", available: false },
+      "What moved, where and how much? Is it real change or survey noise?",
+    status: { label: "Available now", available: true },
     problem:
-      "Once the diagnosis is done, the question becomes which option to build. I will compare two or three restoration scenarios (embankment setback, floodplain reconnection, sediment reintroduction) with 2D hydraulic and morphodynamic modelling, and recommend the one that best balances river recovery and flood safety. This service opens in 2028, after the morphodynamic case study I am preparing in 2027.",
+      "After a flood, a landslide or works, or as part of a monitoring programme, you need to know what changed. I compare repeat lidar or photogrammetric surveys of rivers and slopes and separate real change from survey error. I published a method for 3D landslide inventories and volumes from repeat lidar (Earth Surface Dynamics, 2021).",
     deliverables: [
-      "Water depth and velocity maps for each scenario",
-      "Bed evolution, erosion and deposition for each scenario",
-      "Comparison of the scenarios, with calibration and uncertainty, and recommendations",
+      "Surveys co-registered on stable areas",
+      "Elevation-change maps with a level of detection, so survey noise is not mistaken for real change",
+      "Erosion, deposition and net volumes, with uncertainty",
+      "Landslide and rockfall inventory, or river indicators such as active width and bed mobility",
+      "Report on hotspots and what to monitor next, with metadata so the next survey is analysed the same way",
     ],
     inputs: [
-      "A diagnosis of the reach or existing studies",
-      "Terrain, bathymetry, design discharges and sediment data",
-      "The scenarios under discussion",
+      "Two or more surveys of the area (LAS/LAZ point clouds or DTMs)",
+      "Survey reports or control-point accuracy, if available",
+      "The area to analyse and the events or works between surveys, if known",
+    ],
+  },
+  {
+    id: "lidar-processing",
+    icon: "fas fa-cube",
+    title: "Lidar & Photogrammetry Processing",
+    tagline:
+      "From point clouds to terrain models ready for analysis or modelling.",
+    diagnosis: "Can this data answer your question, and how accurate is it?",
+    status: { label: "Available now", available: true },
+    problem:
+      "Raw point clouds rarely answer a question as delivered. I check, classify and turn airborne, drone and topo-bathymetric lidar, as well as photogrammetric point clouds, into terrain models. I co-authored the processing of topo-bathymetric lidar over 28 km of the Ardèche River gorges, accepted in Earth Observation (EGU). For new surveys, I work with an acquisition partner.",
+    deliverables: [
+      "Quality control of the data",
+      "Ground classification, including machine learning",
+      "Terrain and surface models (DTM, DSM)",
+      "Topography merged with bathymetry",
+      "Terrain conditioned for hydraulic models",
+    ],
+    inputs: [
+      "Point clouds (LAS/LAZ) from lidar or photogrammetry, or DTMs",
+      "Survey reports or control-point accuracy, if available",
+      "What the terrain model will be used for",
     ],
   },
 ];
 
-// Services page: stand-alone work, shown as a section of three cards under the service cards
-const servicesStandalone = {
-  title: "Also available as stand-alone work",
-  text:
-    "The modelling and lidar methods behind these services also apply beyond rivers. I can run them as a stand-alone task for your project, on your data or with a survey partner.",
-  items: [
-    {
-      icon: "fas fa-house-flood-water",
-      title: "2D Flood Modelling",
-      text:
-        "2D hydraulic modelling (HEC-RAS) of flood scenarios for a site, a road or a town, with depth, velocity and hazard maps.",
-      applications:
-        "Flood hazard maps for sites and land-use plans, flood checks for infrastructure (roads, bridges, culverts), before-and-after comparisons for any project.",
-    },
-    {
-      icon: "fas fa-mountain",
-      title: "Change Detection from Repeat Surveys",
-      text:
-        "What changed between two lidar, drone or photogrammetric surveys, with a level of detection so survey noise is not mistaken for real change.",
-      applications:
-        "Landslide and rockfall monitoring, eroding coasts, cliffs and dunes, deforming dikes and embankments, volumes for quarries, stockpiles and earthworks.",
-    },
-    {
-      icon: "fas fa-cube",
-      title: "Lidar Processing & Terrain Models",
-      text:
-        "From raw point clouds to terrain models ready for analysis or modelling.",
-      applications:
-        "Ground classification (including machine learning), DTM and DSM production, merging topography with bathymetry, conditioning terrain for hydraulic models.",
-    },
-  ],
-};
-
 const serviceHighlightsHeader = {
   title: "How I can help",
   description:
-    "Maps are only half of the answer. Every project ends with a clear answer you can act on, whether a diagnosis of your river, a study for your permit or a stand-alone analysis, always with how confident we can be.",
+    "Maps are only half of the answer. Every project ends with a clear answer you can act on, whether a hazard assessment, a study for your permit or a monitoring result, always with how confident we can be.",
 };
 
 // Home page "How I can help" cards (separate from the Services page list)
 const homeServices = [
   {
-    id: "river-monitoring",
-    icon: "fas fa-layer-group",
-    title: "River Change Monitoring from Repeat Lidar",
+    id: "flood-sediment-modelling",
+    icon: "fas fa-house-flood-water",
+    title: "Flood & Sediment Transport Modelling",
     tagline:
-      "Active width, bed mobility, erosion and deposition from repeat surveys, with a level of detection and uncertainty for every number.",
-    diagnosis:
-      "Is the reach eroding, aggrading or stable, where, and how fast?",
-  },
-  {
-    id: "trajectory-diagnosis",
-    icon: "fas fa-route",
-    title: "Hydromorphological Trajectory Diagnosis",
-    tagline:
-      "The trajectory of the reach from lidar, historical photographs and maps, with the sectors where restoration will pay off.",
-    diagnosis:
-      "What drives the reach, and which actions will give the river room to recover?",
+      "2D flood scenarios and sediment transport simulations, with depth, velocity and hazard maps.",
+    diagnosis: "What is exposed in a flood, and where will the bed change?",
   },
   {
     id: "hydraulic-compatibility",
@@ -810,9 +766,24 @@ const homeServices = [
     title: "Hydraulic Compatibility Studies (Italy)",
     tagline:
       "2D flood modelling and reports for the VCI under the PGRA, with the registered engineer who signs the study.",
-    link: { to: "/vci", label: "See the offer →" },
     diagnosis:
       "Is your project compatible with the flood hazard, and what must change?",
+  },
+  {
+    id: "change-detection",
+    icon: "fas fa-mountain",
+    title: "Topographic Change Detection",
+    tagline:
+      "Erosion, deposition, landslides and rockfalls from repeat surveys, with a level of detection and uncertainty.",
+    diagnosis: "What moved, where and how much?",
+  },
+  {
+    id: "lidar-processing",
+    icon: "fas fa-cube",
+    title: "Lidar & Photogrammetry Processing",
+    tagline:
+      "Point clouds classified and turned into terrain models ready for analysis or modelling.",
+    diagnosis: "Can this data answer your question?",
   },
 ];
 
@@ -820,12 +791,12 @@ const homeServices = [
 const whyMe = {
   title: "Why work with me",
   description:
-    "Research-grade river science, delivered with the clarity and deadlines of a consultancy.",
+    "Research-grade geomorphology, delivered with the clarity and deadlines of a consultancy.",
   stats: [
     {
       value: "8+",
       label:
-        "years of research in fluvial geomorphology: lidar processing, sediment and 2D hydraulics",
+        "years of research in geomorphology: flood and sediment modelling, lidar processing and change detection",
     },
     {
       value: "5",
@@ -844,7 +815,7 @@ const whyMe = {
     {
       value: "3",
       label:
-        "working languages, English, French and Italian, for Alpine rivers in Italy, France and Switzerland",
+        "working languages, English, French and Italian, for rivers and mountains in Italy, France and Switzerland",
     },
     {
       value: "100%",
@@ -859,8 +830,9 @@ const whyMe = {
 // Footer (all pages)
 const footerData = {
   name: "Dr. Thomas Bernard",
-  tagline: "Model the river before you touch it",
-  location: "Trento, Italy · Alpine rivers in Italy, France and Switzerland",
+  tagline: "Measure the terrain, model the hazard",
+  location:
+    "Trento, Italy · Rivers and mountains in Italy, France and Switzerland",
   links: [
     { label: "Services", to: "/services" },
     { label: "Terms & Privacy", to: "/legal" },
@@ -883,7 +855,7 @@ const legalPages = {
       {
         heading: "About this website",
         text:
-          "This website presents the services and work of Thomas Bernard, hydromorphologist based in Trento, Italy. Its content is provided for general information only and does not constitute professional advice for a specific site or project.",
+          "This website presents the services and work of Thomas Bernard, geomorphologist based in Trento, Italy. Its content is provided for general information only and does not constitute professional advice for a specific site or project.",
       },
       {
         heading: "Services and engagements",
@@ -966,7 +938,7 @@ const servicesProcess = {
 };
 
 const servicesScopeNote = t(
-  "I deliver my own technical analyses: river monitoring, trajectory diagnoses and 2D flood modelling. Where national rules require a licensed professional to sign a permit document (in Italy, an engineer or geologist registered with the Ordine; in Ticino, a professional registered with OTIA), I work alongside that professional, who signs it."
+  "I deliver my own technical analyses: flood and sediment modelling, change detection and lidar processing. Where national rules require a licensed professional to sign a permit document (in Italy, an engineer or geologist registered with the Ordine; in Ticino, a professional registered with OTIA), I work alongside that professional, who signs it."
 );
 
 // "Work with me" page: enquiry form sent to my inbox through FormSubmit
@@ -1034,7 +1006,6 @@ const contactPageData = {
   services,
   serviceHighlightsHeader,
   servicesProcess,
-  servicesStandalone,
   contactPageData,
   homeServices,
   whyMe,
@@ -1068,7 +1039,6 @@ export {
   serviceHighlightsHeader,
   servicesProcess,
   servicesScopeNote,
-  servicesStandalone,
   contactPageData,
   homeServices,
   whyMe,

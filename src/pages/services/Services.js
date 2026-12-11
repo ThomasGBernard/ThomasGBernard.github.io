@@ -1,5 +1,5 @@
 import { t } from "../../i18n";
-import React from "react";
+import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import "./Services.css";
 import {
@@ -131,6 +131,13 @@ function ServiceCard({ service, theme }) {
 
 function Services(props) {
   const theme = props.theme;
+
+  // Links such as /services#hydraulic-compatibility: cards exist only after render
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    const target = id && document.getElementById(id);
+    if (target) target.scrollIntoView();
+  }, []);
 
   return (
     <div className="services-main">

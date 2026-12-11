@@ -210,3 +210,56 @@
 .portfolio-client h3 {
   margin: 6px 0 12px 0;
 }
+
+.portfolio-client-figures {
+  margin: 18px 0 14px;
+}
+
+.portfolio-client-link {
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.portfolio-client-link:hover,
+.portfolio-client-link:focus-visible {
+  text-decoration: underline;
+}
+
+/* ---------- Research key figures ---------- */
+.portfolio-stats {
+  max-width: 760px;
+  margin: 0 auto 24px;
+  text-align: center;
+}
+
+.portfolio-stats-figures {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 6px;
+}
+
+.portfolio-stats-figures dt {
+  font-size: 1.8rem;
+}
+
+.portfolio-stats p {
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.portfolio-pub-summary {
+  font-size: 1rem;
+  margin: 0 0 6px;
+}
+
+.portfolio-pub-metric {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: bold;
+  margin-top: 2px;
+}
+
+@media (max-width: 768px) {
+  .portfolio-stats-figures {
+    grid-template-columns: 1fr 1fr;
+  }
+}

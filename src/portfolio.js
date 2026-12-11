@@ -417,43 +417,29 @@ const projectsHeader = {
 };*/
 }
 
-// Scientific publications
+// Scientific publications: first-author articles first.
+// "summary": one line for non-specialists; "metric": citations (Google Scholar)
 const publications = {
   data: [
-    {
-      id: "pub-1",
-      name:
-        "From point cloud to digital elevation model: Airborne topo-bathymetric LiDAR processing over the 28 km Ardèche River Gorges",
-      createdAt: "2026",
-      description:
-        "Nativ, R., Lague, D., Leroy, P., Guerit, L., Bernard, T., Letard, M., ... & Steer, P. (Earth Observation, EGU, accepted for publication).",
-      url:
-        "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-724/",
-    },
     {
       id: "pub-2",
       name:
         "Quantification of the active width in gravel-bed rivers: the effect of morphology, flood magnitude and survey frequency",
       createdAt: "2026",
+      summary: "How much of a gravel-bed river actually carries sediment.",
       description:
         "Bernard, T. G., Pandrin, E., Capito, L., Bizzi, S., & Bertoldi, W. (Geomorphology).",
       url:
         "https://www.sciencedirect.com/science/article/pii/S0169555X26000723",
     },
     {
-      id: "pub-3",
-      name:
-        "GraphFlood 1.0: an efficient algorithm to approximate 2D hydrodynamics for landscape evolution models",
-      createdAt: "2024",
-      description:
-        "Gailleton, B., Steer, P., Davy, P., Schwanghart, W., & Bernard, T. (Earth Surface Dynamics).",
-      url: "https://esurf.copernicus.org/articles/12/1295/2024/",
-    },
-    {
       id: "pub-4",
       name:
         "Hydro-geomorphic metrics for high resolution fluvial landscape analysis",
       createdAt: "2022",
+      summary:
+        "Mapping hillslopes, channels and floodplains across a catchment.",
+      metric: "40 citations · Editors' Highlight in Eos",
       description:
         "Bernard, T. G., Davy, P., & Lague, D. (Journal of Geophysical Research: Earth Surface, Editors' Highlight in Eos).",
       url:
@@ -464,11 +450,46 @@ const publications = {
       name:
         "Beyond 2D landslide inventories and their rollover: synoptic 3D inventories and volume from repeat lidar data",
       createdAt: "2021",
+      summary: "Measuring landslide volumes directly from repeat lidar.",
+      metric: "73 citations",
       description:
         "Bernard, T. G., Lague, D., & Steer, P. (Earth Surface Dynamics).",
       url: "https://esurf.copernicus.org/articles/9/1013/2021/",
     },
+    {
+      id: "pub-1",
+      name:
+        "From point cloud to digital elevation model: Airborne topo-bathymetric LiDAR processing over the 28 km Ardèche River Gorges",
+      createdAt: "2026",
+      summary:
+        "Mapping a riverbed along a 28 km canyon with airborne laser and sonar.",
+      description:
+        "Nativ, R., Lague, D., Leroy, P., Guerit, L., Bernard, T., Letard, M., ... & Steer, P. (Earth Observation, EGU, accepted for publication).",
+      url:
+        "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-724/",
+    },
+    {
+      id: "pub-3",
+      name:
+        "GraphFlood 1.0: an efficient algorithm to approximate 2D hydrodynamics for landscape evolution models",
+      createdAt: "2024",
+      summary: "A faster way to approximate 2D flood flow.",
+      description:
+        "Gailleton, B., Steer, P., Davy, P., Schwanghart, W., & Bernard, T. (Earth Surface Dynamics).",
+      url: "https://esurf.copernicus.org/articles/12/1295/2024/",
+    },
   ],
+};
+
+// Key figures above the publication list (Portfolio page). Update with Google Scholar.
+const researchStats = {
+  figures: [
+    { value: "5", label: "peer-reviewed articles" },
+    { value: "3", label: "as first author" },
+    { value: "120+", label: "citations" },
+    { value: "1", label: "Editors' Highlight in Eos" },
+  ],
+  source: "Google Scholar, December 2026",
 };
 
 const publicationsHeader = {
@@ -546,15 +567,15 @@ const comicProject = {
 const portfolioHeader = {
   title: "Portfolio",
   description:
-    "Case studies built with my geospatial toolbox, peer-reviewed research, and science communication.",
+    "Client work, case studies run on my own Python workflows, and peer-reviewed research on rivers and mountains.",
 };
 
-// Toolbox projects: add one entry per case study.
+// Case studies: add one entry per case study.
 // "link" points to a static page in public/<folder>/index.html (full page load, not a React route).
 const toolboxProjects = {
-  title: "Projects",
+  title: "Case studies",
   description:
-    "Case studies processed end to end with my own Python toolbox for lidar change detection, terrain models and hydraulic analysis.",
+    "From raw surveys to maps and volumes, with Python workflows I built for lidar change detection and terrain analysis.",
   data: [
     {
       id: "oso-landslide",
@@ -613,6 +634,16 @@ const selectedWork = {
           "Study delivered, signed by a registered engineer, with a favourable opinion from the Eastern Alps District Basin Authority.",
       },
     ],
+    // Shown on the Portfolio page only
+    figures: [
+      { value: "25 ha", label: "solar park" },
+      { value: "100-year", label: "flood, 1D/2D model" },
+      { value: "Favourable", label: "opinion of the basin authority" },
+    ],
+    serviceLink: {
+      text: "See the hydraulic compatibility service →",
+      to: "/services#hydraulic-compatibility",
+    },
   },
   data: [
     {
@@ -1046,6 +1077,7 @@ const contactPageData = {
   experience,
   publications,
   publicationsHeader,
+  researchStats,
   outreach,
   outreachHeader,
   comicProject,
@@ -1079,6 +1111,7 @@ export {
   projectsHeader,
   publications,
   publicationsHeader,
+  researchStats,
   outreach,
   outreachHeader,
   comicProject,

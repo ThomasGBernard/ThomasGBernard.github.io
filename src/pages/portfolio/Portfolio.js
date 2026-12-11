@@ -1,5 +1,6 @@
 import { t } from "../../i18n";
 import React, { useEffect } from "react";
+import { Link } from "react-router-dom";
 import "../publications/Publications.css";
 import "./Portfolio.css";
 import {
@@ -7,13 +8,29 @@ import {
   toolboxProjects,
   publications,
   publicationsHeader,
+  researchStats,
   selectedWork,
 } from "../../portfolio";
 import Header from "../../components/header/Header";
 import Footer from "../../components/footer/Footer";
 import TopButton from "../../components/topButton/TopButton";
+import ContactCta from "../../containers/contactCta/ContactCta";
 import { Fade } from "react-reveal";
 import { OutreachContent } from "../outreach/Outreach";
+
+// Value above, label below (project figures, client case, research stats)
+function Figures({ items, theme, className = "" }) {
+  return (
+    <dl className={`project-case-figures ${className}`}>
+      {items.map((f) => (
+        <div key={f.label}>
+          <dt style={{ color: theme.text }}>{f.value}</dt>
+          <dd style={{ color: theme.secondaryText }}>{f.label}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
 
 function ProjectCard({ project, theme }) {
   return (
@@ -47,14 +64,7 @@ function ProjectCard({ project, theme }) {
         </p>
 
         {project.figures && project.figures.length > 0 && (
-          <dl className="project-case-figures">
-            {project.figures.map((f) => (
-              <div key={f.label}>
-                <dt style={{ color: theme.text }}>{f.value}</dt>
-                <dd style={{ color: theme.secondaryText }}>{f.label}</dd>
-              </div>
-            ))}
-          </dl>
+          <Figures items={project.figures} theme={theme} />
         )}
 
         {project.methods && project.methods.length > 0 && (
@@ -127,7 +137,7 @@ function Portfolio(props) {
           >
             {[
               ["#client-case", t("Client work")],
-              ["#projects", t("Projects")],
+              ["#projects", toolboxProjects.title],
               ["#research", t("Research")],
               ["#outreach", t("Outreach")],
             ].map(([href, label]) => (
@@ -172,6 +182,22 @@ function Portfolio(props) {
                   {step.text}
                 </p>
               ))}
+              {clientCase.figures && (
+                <Figures
+                  items={clientCase.figures}
+                  theme={theme}
+                  className="portfolio-client-figures"
+                />
+              )}
+              {clientCase.serviceLink && (
+                <Link
+                  to={clientCase.serviceLink.to}
+                  className="portfolio-client-link"
+                  style={{ color: theme.imageHighlight || theme.text }}
+                >
+                  {clientCase.serviceLink.text}
+                </Link>
+              )}
             </article>
           </Fade>
         </section>
@@ -221,9 +247,19 @@ function Portfolio(props) {
               style={{ color: theme.secondaryText }}
             >
               {t(
-                "Peer-reviewed publications in fluvial morphodynamics, lidar processing and 2D hydraulics."
+                "The research behind my methods: lidar change detection, 2D hydraulics and gravel-bed river dynamics."
               )}
             </p>
+            <div className="portfolio-stats">
+              <Figures
+                items={researchStats.figures}
+                theme={theme}
+                className="portfolio-stats-figures"
+              />
+              <p style={{ color: theme.secondaryText }}>
+                {researchStats.source}
+              </p>
+            </div>
             {publicationsHeader.scholarLink && (
               <div style={{ textAlign: "center", marginBottom: "30px" }}>
                 <a
@@ -270,6 +306,22 @@ function Portfolio(props) {
                   >
                     {pub.name}
                   </h3>
+                  {pub.summary && (
+                    <p
+                      className="portfolio-pub-summary"
+                      style={{ color: theme.text }}
+                    >
+                      {pub.summary}
+                      {pub.metric && (
+                        <span
+                          className="portfolio-pub-metric"
+                          style={{ color: theme.imageHighlight || theme.text }}
+                        >
+                          {pub.metric}
+                        </span>
+                      )}
+                    </p>
+                  )}
                   <p
                     style={{
                       color: theme.secondaryText,
@@ -301,6 +353,8 @@ function Portfolio(props) {
 
         {/* ================= OUTREACH (conferences + comic) ================= */}
         <OutreachContent theme={theme} />
+
+        <ContactCta theme={theme} />
       </div>
 
       <Footer theme={theme} />

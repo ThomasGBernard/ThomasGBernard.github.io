@@ -1,5 +1,5 @@
 import { t } from "../../i18n";
-import React from "react";
+import React, { useEffect } from "react";
 import "../publications/Publications.css";
 import "./Portfolio.css";
 import {
@@ -7,6 +7,7 @@ import {
   toolboxProjects,
   publications,
   publicationsHeader,
+  selectedWork,
 } from "../../portfolio";
 import Header from "../../components/header/Header";
 import Footer from "../../components/footer/Footer";
@@ -99,6 +100,14 @@ function ProjectCard({ project, theme }) {
 
 function Portfolio(props) {
   const theme = props.theme;
+  const clientCase = selectedWork.clientCase;
+
+  // Links such as /portfolio#research: the section only exists after render
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    const target = id && document.getElementById(id);
+    if (target) target.scrollIntoView();
+  }, []);
 
   return (
     <div className="publications-main">
@@ -117,6 +126,7 @@ function Portfolio(props) {
             aria-label={t("Sections of this page")}
           >
             {[
+              ["#client-case", t("Client work")],
               ["#projects", t("Projects")],
               ["#research", t("Research")],
               ["#outreach", t("Outreach")],
@@ -131,6 +141,40 @@ function Portfolio(props) {
             ))}
           </nav>
         </Fade>
+
+        {/* ================= CLIENT WORK (text only) ================= */}
+        <section id="client-case" className="portfolio-section">
+          <Fade bottom duration={1000} distance="20px">
+            <h2
+              className="pub-section-title"
+              style={{
+                color: theme.text,
+                borderTop: `2px solid ${theme.highlight}`,
+              }}
+            >
+              {t("Client work")}
+            </h2>
+            <article
+              className="portfolio-client"
+              style={{
+                backgroundColor: theme.compImgHighlight,
+                borderLeft: `5px solid ${theme.highlight}`,
+              }}
+            >
+              <span style={{ color: theme.imageHighlight || theme.text }}>
+                {clientCase.tag}
+              </span>
+              <h3 style={{ color: theme.text }}>{clientCase.title}</h3>
+              {clientCase.steps.map((step) => (
+                <p key={step.label} style={{ color: theme.secondaryText }}>
+                  <strong style={{ color: theme.text }}>{step.label}</strong>
+                  <br />
+                  {step.text}
+                </p>
+              ))}
+            </article>
+          </Fade>
+        </section>
 
         {/* ================= PROJECTS (toolbox case studies) ================= */}
         <section id="projects" className="portfolio-section">

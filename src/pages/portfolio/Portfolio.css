@@ -200,3 +200,13 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+.portfolio-client {
+  border-radius: 8px;
+  padding: 20px 24px;
+  line-height: 1.6;
+}
+
+.portfolio-client h3 {
+  margin: 6px 0 12px 0;
+}

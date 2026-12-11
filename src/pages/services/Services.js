@@ -13,26 +13,49 @@ import Footer from "../../components/footer/Footer";
 import TopButton from "../../components/topButton/TopButton";
 import { Fade } from "react-reveal";
 
-function StatusBadge({ status, theme }) {
-  const available = status.available;
+function BulletList({ items, theme }) {
   return (
-    <span
-      className="service-status"
-      style={{
-        color: available ? theme.body : theme.text,
-        backgroundColor: available ? theme.text : "transparent",
-        border: `1px solid ${theme.text}`,
-      }}
-    >
-      {status.label}
-    </span>
+    <ul style={{ color: theme.secondaryText }}>
+      {items.map((item, i) => (
+        <li key={i}>{item}</li>
+      ))}
+    </ul>
+  );
+}
+
+// Content that opens on click
+function Fold({ title, items, theme }) {
+  return (
+    <details className="service-fold">
+      <summary style={{ color: theme.text }}>{title}</summary>
+      <BulletList items={items} theme={theme} />
+    </details>
+  );
+}
+
+function ServiceFigure({ figure, theme }) {
+  return (
+    <figure className="service-figure">
+      <img src={figure.image} alt={figure.alt} loading="lazy" />
+      <figcaption style={{ color: theme.secondaryText }}>
+        {figure.caption}
+      </figcaption>
+    </figure>
   );
 }
 
 function ServiceCard({ service, theme }) {
+  const deliverables = (
+    <>
+      <h4 style={{ color: theme.text }}>{t("What you receive")}</h4>
+      <BulletList items={service.deliverables} theme={theme} />
+    </>
+  );
+
   return (
     <div
-      className="service-card"
+      id={service.id}
+      className={`service-card${service.compact ? " compact" : ""}`}
       style={{
         backgroundColor: theme.compImgHighlight,
         borderLeft: `5px solid ${theme.highlight}`,
@@ -44,63 +67,64 @@ function ServiceCard({ service, theme }) {
           style={{ color: theme.text }}
         ></i>
         <div className="service-card-titles">
-          <h3 style={{ color: theme.text }}>{service.title}</h3>
-          <p className="service-tagline" style={{ color: theme.text }}>
-            {service.tagline}
+          <h2 style={{ color: theme.text }}>{service.title}</h2>
+          <p
+            className="service-audience"
+            style={{ color: theme.secondaryText }}
+          >
+            {service.audience}
           </p>
         </div>
-        <StatusBadge status={service.status} theme={theme} />
       </div>
 
-      <p className="service-text" style={{ color: theme.secondaryText }}>
-        {service.problem}
-      </p>
+      <div className={service.figure ? "service-body with-figure" : ""}>
+        <div>
+          {service.diagnosis && (
+            <p className="service-question" style={{ color: theme.text }}>
+              {service.diagnosis}
+            </p>
+          )}
+          <p className="service-text" style={{ color: theme.secondaryText }}>
+            {service.problem}
+          </p>
+          {!service.compact && deliverables}
+        </div>
+        {service.figure && (
+          <ServiceFigure figure={service.figure} theme={theme} />
+        )}
+      </div>
 
-      {service.diagnosis && (
-        <div
-          className="service-diagnosis"
-          style={{
-            backgroundColor: theme.body,
-            color: theme.text,
-            borderLeft: `3px solid ${theme.imageHighlight}`,
-          }}
+      {service.compact && (
+        <Fold
+          title={t("What you receive")}
+          items={service.deliverables}
+          theme={theme}
+        />
+      )}
+      <Fold
+        title={t("What I need from you")}
+        items={service.inputs}
+        theme={theme}
+      />
+
+      <div className="service-actions">
+        <Link
+          to={`/work-with-me?service=${service.id}`}
+          className="service-discuss"
+          style={{ color: theme.text, border: `1px solid ${theme.text}` }}
         >
-          <span
-            className="service-diagnosis-label"
-            style={{ color: theme.imageHighlight }}
-          >
-            {t("The question I answer")}
-          </span>
-          {service.diagnosis}
-        </div>
-      )}
-
-      <div className="service-columns">
-        <div>
-          <h4 style={{ color: theme.text }}>{t("What you receive")}</h4>
-          <ul style={{ color: theme.secondaryText }}>
-            {service.deliverables.map((d, i) => (
-              <li key={i}>{d}</li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h4 style={{ color: theme.text }}>{t("What I need from you")}</h4>
-          <ul style={{ color: theme.secondaryText }}>
-            {service.inputs.map((d, i) => (
-              <li key={i}>{d}</li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      {service.link && (
-        <p>
-          <Link to={service.link.to} style={{ color: theme.text }}>
-            {service.link.label}
+          {t("Discuss this service")} →
+        </Link>
+        {service.example.to ? (
+          <Link to={service.example.to} style={{ color: theme.text }}>
+            {service.example.label}
           </Link>
-        </p>
-      )}
+        ) : (
+          <a href={service.example.href} style={{ color: theme.text }}>
+            {service.example.label}
+          </a>
+        )}
+      </div>
     </div>
   );
 }
@@ -118,12 +142,27 @@ function Services(props) {
           <h1 className="services-title" style={{ color: theme.text }}>
             {servicesHeader.title}
           </h1>
-          <p
-            className="services-subtitle"
-            style={{ color: theme.secondaryText }}
-          >
-            {servicesHeader.description}
+          <p className="services-headline" style={{ color: theme.text }}>
+            {servicesHeader.headline}
           </p>
+          <p className="services-area" style={{ color: theme.secondaryText }}>
+            {servicesHeader.area}
+          </p>
+          <nav className="services-needs">
+            {servicesHeader.needs.map((need) => (
+              <a
+                key={need.id}
+                href={`#${need.id}`}
+                style={{
+                  color: theme.text,
+                  backgroundColor: theme.compImgHighlight,
+                  borderBottom: `3px solid ${theme.imageHighlight}`,
+                }}
+              >
+                {need.label} ↓
+              </a>
+            ))}
+          </nav>
         </Fade>
 
         {/* ================= SERVICE CARDS ================= */}

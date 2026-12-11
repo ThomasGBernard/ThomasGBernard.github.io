@@ -668,8 +668,24 @@ const contactCta = {
 // Services Page
 const servicesHeader = {
   title: "Services",
-  description:
-    "Floods, bank erosion, landslides and rockfalls reshape Alpine valleys. I model water and sediment, measure how the terrain changes and turn lidar and photogrammetric data into maps and figures you can act on, with their uncertainty. For natural hazard, river and mountain projects in Italy, France and Switzerland, in English, French or Italian.",
+  headline:
+    "Flood, erosion and landslide studies for your site or river reach.",
+  area: "Italy, France and Switzerland · English, French, Italian",
+  // Shortcuts to the cards: id is the id of the service
+  needs: [
+    {
+      id: "hydraulic-compatibility",
+      label: "My project is in a flood-prone area (Italy)",
+    },
+    {
+      id: "flood-sediment-modelling",
+      label: "I need flood or sediment modelling for a study",
+    },
+    {
+      id: "change-detection",
+      label: "I need to know what moved, and how much",
+    },
+  ],
   ctaTitle: "Have a site, a river reach or a dataset in mind?",
   ctaText:
     "Send me a short description and what data you have. I will reply within two working days with a first assessment.",
@@ -678,40 +694,18 @@ const servicesHeader = {
 
 const services = [
   {
-    id: "flood-sediment-modelling",
-    icon: "fas fa-house-flood-water",
-    title: "Flood & Sediment Transport Modelling",
-    tagline:
-      "Where the water goes, how deep and how fast, and where the bed erodes or fills.",
-    diagnosis:
-      "What is exposed in a flood, and how will sediment change the picture?",
-    status: { label: "Available now", available: true },
-    problem:
-      "A site, a road, a village or a river reach exposed to floods: you need to know what happens during an event. I build 2D hydraulic models (HEC-RAS) of flood scenarios and 1D or 2D sediment transport simulations of how the bed responds. My research covers 2D hydraulic simulation on lidar topography (JGR Earth Surface, 2022), the GraphFlood algorithm (Earth Surface Dynamics, 2024) and sediment transport in gravel-bed rivers (Geomorphology, 2026).",
-    deliverables: [
-      "Hydraulic-grade terrain model, with channels and structures",
-      "Flood extent, depth, velocity and hazard maps for the scenarios you need",
-      "Sediment transport simulations: areas of bed erosion and deposition",
-      "Before-and-after comparison of a project or works",
-      "Report with assumptions, calibration and limits of the results",
-    ],
-    inputs: [
-      "The site or reach and the question to answer",
-      "Terrain data (lidar or DTM) and bathymetry, if available",
-      "Design discharges or flow records, and sediment data, if available",
-    ],
-  },
-  {
     id: "hydraulic-compatibility",
     icon: "fas fa-water",
     title: "Hydraulic Compatibility Studies (Italy)",
-    tagline:
-      "2D flood modelling for the hydraulic compatibility study (VCI) your project needs under the flood risk management plan (PGRA).",
+    audience: "For developers and design firms",
     diagnosis:
       "Is your project compatible with the flood hazard, and what must change to make it so?",
-    status: { label: "Available now", available: true },
     problem:
-      "A project in a flood-prone area needs a hydraulic compatibility study before the basin authority approves it. I run the 2D flood modelling, check hydraulic invariance and safety elevations, and write the hydraulic and hydrological reports, working with the registered engineer who signs the study. My first study, a 25-hectare solar park, received a favourable opinion from the Eastern Alps District Basin Authority.",
+      "I run the 2D flood modelling for the hydraulic compatibility study (VCI) required under the flood risk management plan (PGRA), check hydraulic invariance and safety elevations, and write the hydraulic and hydrological reports. I work with the registered engineer who signs the study.",
+    example: {
+      label: "See the solar park case",
+      to: "/portfolio#client-case",
+    },
     deliverables: [
       "Hydraulic-grade terrain model from lidar, with channels and structures",
       "2D HEC-RAS model of the flood scenarios required (e.g. 100-year event)",
@@ -726,16 +720,53 @@ const services = [
     ],
   },
   {
+    id: "flood-sediment-modelling",
+    icon: "fas fa-house-flood-water",
+    title: "Flood & Sediment Transport Modelling",
+    audience:
+      "For engineering firms and managers of exposed sites, roads or river reaches",
+    diagnosis:
+      "What is exposed in a flood, and how will sediment change the picture?",
+    problem:
+      "I build 2D hydraulic models (HEC-RAS) of flood scenarios and 1D or 2D sediment transport simulations of how the bed responds.",
+    example: {
+      label: "See related research",
+      to: "/portfolio#research",
+    },
+    deliverables: [
+      "Hydraulic-grade terrain model, with channels and structures",
+      "Flood extent, depth, velocity and hazard maps for the scenarios you need",
+      "Sediment transport simulations: areas of bed erosion and deposition",
+      "Before-and-after comparison of a project or works",
+      "Report with assumptions, calibration and limits of the results",
+    ],
+    inputs: [
+      "The site or reach and the question to answer",
+      "Terrain data (lidar or DTM) and bathymetry, if available",
+      "Design discharges or flow records, and sediment data, if available",
+    ],
+  },
+  {
     id: "change-detection",
     icon: "fas fa-mountain",
     title: "Topographic Change Detection",
-    tagline:
-      "Erosion, deposition, landslides and rockfalls measured between repeat surveys, with their uncertainty.",
+    audience:
+      "For teams monitoring rivers and slopes, or assessing a flood, a landslide or works",
     diagnosis:
       "What moved, where and how much? Is it real change or survey noise?",
-    status: { label: "Available now", available: true },
     problem:
-      "After a flood, a landslide or works, or as part of a monitoring programme, you need to know what changed. I compare repeat lidar or photogrammetric surveys of rivers and slopes and separate real change from survey error. I published a method for 3D landslide inventories and volumes from repeat lidar (Earth Surface Dynamics, 2021).",
+      "I compare repeat lidar or photogrammetric surveys of rivers and slopes and separate real change from survey error.",
+    example: {
+      label: "See the Oso case study",
+      href: "/oso/index.html",
+    },
+    figure: {
+      image: require("./assets/images/projects/oso.jpg"),
+      alt:
+        "Map of elevation change at the Oso landslide: lowering in red at the source, deposits in blue on the valley floor",
+      caption:
+        "Method demo, 2014 Oso landslide (USA): lowering in red, deposits in blue.",
+    },
     deliverables: [
       "Surveys co-registered on stable areas",
       "Elevation-change maps with a level of detection, so survey noise is not mistaken for real change",
@@ -751,14 +782,17 @@ const services = [
   },
   {
     id: "lidar-processing",
+    // Support service: shown as a smaller block
+    compact: true,
     icon: "fas fa-cube",
     title: "Lidar & Photogrammetry Processing",
-    tagline:
-      "From point clouds to terrain models ready for analysis or modelling.",
-    diagnosis: "Can this data answer your question, and how accurate is it?",
-    status: { label: "Available now", available: true },
+    audience: "Support service, on its own or ahead of a study",
     problem:
-      "Raw point clouds rarely answer a question as delivered. I check, classify and turn airborne, drone and topo-bathymetric lidar, as well as photogrammetric point clouds, into terrain models. I co-authored the processing of topo-bathymetric lidar over 28 km of the Ardèche River gorges, accepted in Earth Observation (EGU). For new surveys, I work with an acquisition partner.",
+      "I check, classify and turn airborne, drone and topo-bathymetric lidar, as well as photogrammetric point clouds, into terrain models. For new surveys, I work with an acquisition partner.",
+    example: {
+      label: "See related research",
+      to: "/portfolio#research",
+    },
     deliverables: [
       "Quality control of the data",
       "Ground classification, including machine learning",
@@ -930,30 +964,30 @@ const servicesProcess = {
   title: "How I work",
   steps: [
     {
-      title: "Free scoping call",
+      title: "Free first exchange",
       text:
-        "We discuss the question you need answered and the data available. I tell you honestly whether the data can answer it.",
+        "Send a short description. I reply within two working days, and we check whether your data can answer the question, by email or in a 30-minute call if you prefer.",
     },
     {
-      title: "Fixed-scope proposal",
+      title: "Written proposal",
       text:
-        "You receive a written proposal with deliverables, timeline and price before any work starts.",
+        "Scope, deliverables, timeline, fixed price and what is included, within one week, before any work starts.",
     },
     {
-      title: "Processing & review",
+      title: "Analysis and checkpoint",
       text:
-        "I run the analysis with a tested, documented workflow and share intermediate results for feedback.",
+        "I work to the agreed schedule. You see first results before the report, and you hear from me early if the data or the results change the plan.",
     },
     {
-      title: "Delivery & handover",
+      title: "Delivery and follow-up",
       text:
-        "GIS-ready files, figures and a technical report, with metadata so the analysis can be repeated on future surveys.",
+        "Report, figures and GIS-ready files, with a documented method. I stay available for questions on the results.",
     },
   ],
 };
 
 const servicesScopeNote = t(
-  "I deliver my own technical analyses: flood and sediment modelling, change detection and lidar processing. Where national rules require a licensed professional to sign a permit document (in Italy, an engineer registered with the Ordine for hydraulic compatibility studies, an engineer or geologist for other documents; in Ticino, a professional registered with OTIA), I work alongside that professional, who signs it."
+  "Where national rules require a licensed professional to sign a permit document (in Italy, an engineer registered with the Ordine for hydraulic compatibility studies, an engineer or geologist for other documents; in Ticino, a professional registered with OTIA), I work alongside that professional, who signs it."
 );
 
 // "Work with me" page: enquiry form sent to my inbox through FormSubmit

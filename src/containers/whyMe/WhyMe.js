@@ -1,13 +1,12 @@
 import React from "react";
 import "./WhyMe.css";
 import { whyMe } from "../../portfolio";
-import { Fade } from "react-reveal";
 
 export default function WhyMe(props) {
   const theme = props.theme;
   return (
     <div className="whyme-main" id="why-me">
-      <Fade bottom duration={1000} distance="20px">
+      <div>
         <h2 className="whyme-header" style={{ color: theme.text }}>
           {whyMe.title}
         </h2>
@@ -39,7 +38,7 @@ export default function WhyMe(props) {
         <p className="whyme-credentials" style={{ color: theme.text }}>
           {whyMe.credentials}
         </p>
-      </Fade>
+      </div>
     </div>
   );
 }

@@ -41,7 +41,7 @@ function SeoHeader() {
   const data = {
     "@context": "https://schema.org/",
     "@type": "Person",
-    name: greeting.title,
+    name: "Thomas Bernard",
     url: seo?.og?.url,
     email: mail,
     telephone: contactPageData.phoneSection?.subtitle,

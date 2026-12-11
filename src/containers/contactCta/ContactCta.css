@@ -1,0 +1,38 @@
+.cta-main {
+  width: 90%;
+  max-width: 900px;
+  margin: 70px auto 20px auto;
+  padding: 40px 28px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  text-align: center;
+  font-family: "Google Sans Regular";
+}
+
+.cta-main h2 {
+  font-size: 30px;
+  font-weight: 400;
+  font-family: "Google Sans Medium";
+  margin: 0 0 10px 0;
+}
+
+.cta-main p {
+  font-size: 17px;
+  line-height: 1.5;
+  margin: 0 0 22px 0;
+}
+
+.cta-button {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 6px;
+  font-size: 17px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.cta-main .cta-email {
+  font-size: 15px;
+  margin: 18px 0 0 0;
+  overflow-wrap: anywhere;
+}

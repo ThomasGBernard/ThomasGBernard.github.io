@@ -3,13 +3,12 @@ import React from "react";
 import { Link } from "react-router-dom";
 import "./ServiceHighlights.css";
 import { homeServices, serviceHighlightsHeader } from "../../portfolio";
-import { Fade } from "react-reveal";
 
 export default function ServiceHighlights(props) {
   const theme = props.theme;
   return (
     <div className="highlights-main" id="services">
-      <Fade bottom duration={1000} distance="20px">
+      <div>
         <h2 className="highlights-header" style={{ color: theme.text }}>
           {serviceHighlightsHeader.title}
         </h2>
@@ -41,11 +40,11 @@ export default function ServiceHighlights(props) {
             <i className="fas fa-circle-check"></i> {t("Clear answer")}
           </span>
         </div>
-      </Fade>
+      </div>
 
       <div className="highlights-grid">
         {homeServices.map((service) => (
-          <Fade bottom duration={1000} distance="20px" key={service.id}>
+          <div key={service.id}>
             <Link
               to={service.link ? service.link.to : "/services"}
               className="highlight-card"
@@ -73,9 +72,13 @@ export default function ServiceHighlights(props) {
                 {service.diagnosis}
               </div>
             </Link>
-          </Fade>
+          </div>
         ))}
       </div>
+
+      <p className="highlights-also" style={{ color: theme.secondaryText }}>
+        {serviceHighlightsHeader.also}
+      </p>
 
       <div className="highlights-more">
         <Link

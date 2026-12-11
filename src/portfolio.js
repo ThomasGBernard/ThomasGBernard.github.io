@@ -21,17 +21,16 @@ const seo = {
 
 //Home Page
 const greeting = {
-  title: "Alpine Geomorphologist",
+  overline: "Alpine Geomorphologist · PhD",
+  title: "Flood modelling and terrain change analysis for rivers and mountains",
   logo_name: "Thomas Bernard, PhD",
-  nickname:
-    "Flood and sediment transport modelling, change detection and remote sensing for natural hazards in rivers and mountains",
   subTitle:
-    "PhD. I model floods and sediment, measure topographic change and process lidar and photogrammetric data, to assess flood, erosion and landslide hazards. You get maps and figures you can act on, with their uncertainty.",
+    "For engineering firms and project developers: what floods, what erodes, what moved, and how confident we can be.",
   // Shown under the hero text: makes the international scope explicit
   international: {
     text:
-      "Based in Trento, Italy · Rivers and mountains in Italy, France and Switzerland (Ticino, Romandy)",
-    languages: ["English", "Français", "Italiano"],
+      "Based in Trento · Italy, France, Switzerland and remote projects worldwide",
+    languagesLine: "I work in English, French and Italian",
   },
   // PDF stored in public/ so it is served at the root of the site
   resumeLink: "/Thomas_Bernard_Resume.pdf",
@@ -591,8 +590,30 @@ const toolboxProjects = {
 const selectedWork = {
   title: "Selected work",
   description:
-    "A few examples of what repeat surveys and numerical modelling can tell you about rivers and mountains.",
+    "Client work, research and method demos on rivers and mountains.",
   moreLink: { text: "See the full portfolio →", to: "/portfolio" },
+  // Text only: no client name, data, map or water level
+  clientCase: {
+    tag: "Client work · Italy, 2026",
+    title: "Flood compatibility study for a 25 ha solar park",
+    steps: [
+      {
+        label: "The question",
+        text:
+          "Is the park compatible with the flood hazard, and is its equipment safe?",
+      },
+      {
+        label: "What I did",
+        text:
+          "Coupled 1D/2D modelling of a 100-year flood, with overtopping and breach scenarios, and the hydrological and hydraulic reports.",
+      },
+      {
+        label: "Outcome",
+        text:
+          "Study delivered, signed by a registered engineer, with a favourable opinion from the Eastern Alps District Basin Authority.",
+      },
+    ],
+  },
   data: [
     {
       id: "active-width",
@@ -633,6 +654,15 @@ const selectedWork = {
       linkText: "Read the article",
     },
   ],
+};
+
+// Home page closing block
+const contactCta = {
+  title: "Have a site, a river reach or a dataset in mind?",
+  text:
+    "Tell me what you need to find out. I reply within two working days, in English, French or Italian.",
+  button: "Discuss your project",
+  emailLabel: "Or write to me:",
 };
 
 // Services Page
@@ -748,26 +778,28 @@ const serviceHighlightsHeader = {
   title: "How I can help",
   description:
     "Maps are only half of the answer. Every project ends with a clear answer you can act on, whether a hazard assessment, a study for your permit or a monitoring result, always with how confident we can be.",
+  also:
+    "Also: lidar and photogrammetry processing, from point clouds to terrain models.",
 };
 
 // Home page "How I can help" cards (separate from the Services page list)
 const homeServices = [
   {
-    id: "flood-sediment-modelling",
-    icon: "fas fa-house-flood-water",
-    title: "Flood & Sediment Transport Modelling",
-    tagline:
-      "2D flood scenarios and sediment transport simulations, with depth, velocity and hazard maps.",
-    diagnosis: "What is exposed in a flood, and where will the bed change?",
-  },
-  {
     id: "hydraulic-compatibility",
     icon: "fas fa-water",
     title: "Hydraulic Compatibility Studies (Italy)",
     tagline:
-      "2D flood modelling and reports for the VCI under the PGRA, with the registered engineer who signs the study.",
+      "For developers and design firms. I prepare the 2D model and the report. In Italy, the final study must be signed by an engineer registered with the Ordine: I work with your engineer.",
     diagnosis:
       "Is your project compatible with the flood hazard, and what must change?",
+  },
+  {
+    id: "flood-sediment-modelling",
+    icon: "fas fa-house-flood-water",
+    title: "2D Flood & Sediment Modelling",
+    tagline:
+      "For engineering firms: depth, velocity and hazard maps, sediment transport simulations and a method report.",
+    diagnosis: "Need modelling capacity for your next study?",
   },
   {
     id: "change-detection",
@@ -777,31 +809,18 @@ const homeServices = [
       "Erosion, deposition, landslides and rockfalls from repeat surveys, with a level of detection and uncertainty.",
     diagnosis: "What moved, where and how much?",
   },
-  {
-    id: "lidar-processing",
-    icon: "fas fa-cube",
-    title: "Lidar & Photogrammetry Processing",
-    tagline:
-      "Point clouds classified and turned into terrain models ready for analysis or modelling.",
-    diagnosis: "Can this data answer your question?",
-  },
 ];
 
 // Home page "Why work with me" section
 const whyMe = {
   title: "Why work with me",
   description:
-    "Research-grade geomorphology, delivered with the clarity and deadlines of a consultancy.",
+    "Research-grade geomorphology, applied to your site. Every result comes with its assumptions, its uncertainty and a documented method.",
   stats: [
     {
       value: "8+",
       label:
-        "years of research in geomorphology: flood and sediment modelling, lidar processing and change detection",
-    },
-    {
-      value: "5",
-      label:
-        "peer-reviewed articles, including an Editors' Highlight in JGR Earth Surface (Eos, 2022)",
+        "years of research in flood, sediment and terrain analysis, with 5 peer-reviewed articles including an Editors' Highlight",
     },
     {
       value: "25 ha",
@@ -809,22 +828,18 @@ const whyMe = {
         "solar park assessed with 2D modelling of a 100-year flood, with a favourable opinion from the Eastern Alps District Basin Authority",
     },
     {
-      value: "4",
-      label: "countries of study sites: France, Italy, New Zealand, USA",
+      value: "28 km",
+      label:
+        "of river gorges mapped from topo-bathymetric lidar (Ardèche), in a co-authored study",
     },
     {
-      value: "3",
+      value: "3.94 Mm³",
       label:
-        "working languages, English, French and Italian, for rivers and mountains in Italy, France and Switzerland",
-    },
-    {
-      value: "100%",
-      label:
-        "reproducible: every result comes with code, metadata and a documented workflow",
+        "of landslide material measured at Oso, consistent with the USGS estimate (method demo)",
     },
   ],
   credentials:
-    "PhD in Environmental Sciences (University of Rennes) · Post-doc in river morphodynamics (University of Trento) · Lidar data specialist (Géosciences Rennes) · Hydraulic compatibility study approved by the Eastern Alps District Basin Authority",
+    "PhD in Environmental Sciences (University of Rennes) · Post-doc in river morphodynamics (University of Trento) · Lidar data specialist (Géosciences Rennes)",
 };
 
 // Footer (all pages)
@@ -938,7 +953,7 @@ const servicesProcess = {
 };
 
 const servicesScopeNote = t(
-  "I deliver my own technical analyses: flood and sediment modelling, change detection and lidar processing. Where national rules require a licensed professional to sign a permit document (in Italy, an engineer or geologist registered with the Ordine; in Ticino, a professional registered with OTIA), I work alongside that professional, who signs it."
+  "I deliver my own technical analyses: flood and sediment modelling, change detection and lidar processing. Where national rules require a licensed professional to sign a permit document (in Italy, an engineer registered with the Ordine for hydraulic compatibility studies, an engineer or geologist for other documents; in Ticino, a professional registered with OTIA), I work alongside that professional, who signs it."
 );
 
 // "Work with me" page: enquiry form sent to my inbox through FormSubmit
@@ -1014,6 +1029,7 @@ const contactPageData = {
   about,
   selectedWork,
   workWithMe,
+  contactCta,
 ].forEach(localize);
 
 export {
@@ -1047,4 +1063,5 @@ export {
   about,
   selectedWork,
   workWithMe,
+  contactCta,
 };

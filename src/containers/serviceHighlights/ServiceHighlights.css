@@ -24,7 +24,7 @@
 
 .highlights-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
 
@@ -113,6 +113,12 @@
   font-size: 14px;
 }
 
+.highlights-also {
+  text-align: center;
+  font-size: 16px;
+  margin: 22px 0 0 0;
+}
+
 .highlights-more {
   text-align: center;
   margin-top: 28px;
@@ -126,9 +132,9 @@
   padding-bottom: 2px;
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 900px) {
   .highlights-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
   }
 }
 

@@ -30,6 +30,7 @@
   background-position: center 60%;
   display: flex;
   align-items: center;
+  gap: 48px;
   padding: 60px 64px;
   /* align the hero text with the centred 1300px content column on wide screens
      (50% of the 94%-wide hero wrapper minus half the column), same margin on
@@ -52,19 +53,17 @@
 
 .greeting-text {
   margin: 0 0 10px 0;
-  font-size: 50px;
-  line-height: 1.1;
+  font-size: 46px;
+  line-height: 1.15;
   font-family: "Google Sans Bold";
   color: #ffffff;
 }
 
-.greeting-nickname {
-  font-size: 28px;
-  line-height: 1.25;
-  margin: 0 0 18px 0;
+.greeting-overline {
+  font-size: 18px;
+  margin: 0 0 10px 0;
   font-family: "Google Sans Medium";
-  font-weight: 500;
-  color: #ffffff;
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .greeting-text-p {
@@ -77,9 +76,8 @@
 
 .greeting-international {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 14px;
+  flex-direction: column;
+  gap: 6px;
   margin-top: 20px;
   font-family: "Google Sans Regular";
   color: #ffffff;
@@ -91,16 +89,7 @@
 }
 
 .greeting-languages {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.greeting-lang {
-  font-size: 13px;
-  padding: 4px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  border-radius: 14px;
+  font-size: 15px;
   color: rgba(255, 255, 255, 0.92);
 }
 
@@ -118,6 +107,15 @@
   font-size: 17px;
 }
 
+.greeting-hero > .greeting-portrait {
+  flex: 0 0 30%;
+  max-width: 340px;
+  height: auto;
+  border-radius: 10px;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
 .greeting-hero-credit {
   position: absolute;
   right: 16px;
@@ -130,10 +128,7 @@
 /* Media Query */
 @media (max-width: 1380px) {
   .greeting-text {
-    font-size: 48px;
-  }
-  .greeting-nickname {
-    font-size: 24px;
+    font-size: 42px;
   }
 }
 
@@ -157,11 +152,10 @@
       var(--hero-bg);
   }
   .greeting-text {
-    font-size: 34px;
+    font-size: 30px;
     text-align: center;
   }
-  .greeting-nickname {
-    font-size: 21px;
+  .greeting-overline {
     text-align: center;
   }
   .greeting-text-p {
@@ -171,9 +165,8 @@
   .button-greeting-div {
     justify-content: center;
   }
-  .greeting-international,
-  .greeting-languages {
-    justify-content: center;
+  .greeting-international {
+    text-align: center;
   }
   .greeting-text-div .social-media-div {
     display: flex;
@@ -183,5 +176,25 @@
     left: 0;
     right: 0;
     text-align: center;
+  }
+}
+
+/* Portrait under the text on narrow screens */
+@media (max-width: 900px) {
+  .greeting-hero {
+    flex-direction: column;
+    gap: 28px;
+  }
+  .greeting-hero > * {
+    flex: none;
+    width: 100%;
+  }
+  .greeting-hero > .greeting-portrait {
+    flex: none;
+    width: 70%;
+    max-width: 280px;
+  }
+  .greeting-hero > .greeting-hero-credit {
+    width: auto;
   }
 }

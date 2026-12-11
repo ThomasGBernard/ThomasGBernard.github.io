@@ -2,11 +2,10 @@ import { t } from "../../i18n";
 import React from "react";
 import { Link } from "react-router-dom";
 import "./Greeting.css";
-import SocialMedia from "../../components/socialMedia/SocialMedia";
 import { greeting } from "../../portfolio";
-import { Fade } from "react-reveal";
 
 const heroBackground = require("../../assets/images/home/hero_tagliamento_panorama.jpg");
+const portrait = require("../../assets/images/home/field_portrait.jpg");
 
 export default function Greeting(props) {
   const theme = props.theme;
@@ -18,12 +17,10 @@ export default function Greeting(props) {
         aria-label={greeting.heroBackgroundAlt}
         style={{ "--hero-bg": `url(${heroBackground})` }}
       >
-        <Fade bottom duration={1000} distance="20px">
+        <div>
           <div className="greeting-text-div">
+            <p className="greeting-overline">{greeting.overline}</p>
             <h1 className="greeting-text">{greeting.title}</h1>
-            {greeting.nickname && (
-              <h2 className="greeting-nickname">{greeting.nickname}</h2>
-            )}
             <p className="greeting-text-p">{greeting.subTitle}</p>
             {greeting.international && (
               <div className="greeting-international">
@@ -32,17 +29,13 @@ export default function Greeting(props) {
                   {greeting.international.text}
                 </span>
                 <span className="greeting-languages">
-                  {greeting.international.languages.map((lang) => (
-                    <span className="greeting-lang" key={lang}>
-                      {lang}
-                    </span>
-                  ))}
+                  {greeting.international.languagesLine}
                 </span>
               </div>
             )}
             <div className="button-greeting-div">
               <Link
-                to="/services"
+                to="/work-with-me"
                 className="main-button greeting-button"
                 style={{
                   color: theme.text,
@@ -50,10 +43,10 @@ export default function Greeting(props) {
                   border: "solid 1px #ffffff",
                 }}
               >
-                {t("See my services")}
+                {t("Discuss your project")}
               </Link>
               <Link
-                to="/contact"
+                to="/services"
                 className="main-button greeting-button"
                 style={{
                   color: "#ffffff",
@@ -61,12 +54,16 @@ export default function Greeting(props) {
                   border: "solid 1px #ffffff",
                 }}
               >
-                {t("Get in touch")}
+                {t("See services")}
               </Link>
             </div>
-            <SocialMedia theme={theme} />
           </div>
-        </Fade>
+        </div>
+        <img
+          className="greeting-portrait"
+          src={portrait}
+          alt={t("Thomas Bernard taking measurements in a mountain river")}
+        />
         {greeting.heroBackgroundCaption && (
           <span className="greeting-hero-credit">
             {greeting.heroBackgroundCaption}

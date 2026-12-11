@@ -22,6 +22,44 @@
   margin: 0 auto 36px auto;
 }
 
+.work-case {
+  border-radius: 10px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+}
+
+.work-case h3 {
+  font-size: 24px;
+  font-family: "Google Sans Medium";
+  margin: 0 0 18px 0;
+}
+
+.work-case-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.work-case-steps h4 {
+  font-size: 12.5px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0 0 6px 0;
+}
+
+.work-case-steps p {
+  font-size: 15.5px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .work-case-steps {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
 .work-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

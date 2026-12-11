@@ -1,7 +1,6 @@
 import { t, lang, otherLanguageUrl, rememberLanguage } from "../../i18n";
 import React, { Component } from "react";
 import "./Header.css";
-import { Fade } from "react-reveal";
 import { NavLink, Link } from "react-router-dom";
 import { greeting, settings } from "../../portfolio.js";
 import SeoHeader from "../seoHeader/SeoHeader";
@@ -22,7 +21,7 @@ class Header extends Component {
     const link = settings.isSplash ? "/splash" : "home";
     return (
       <div className="header-wrapper">
-        <Fade top duration={1000} distance="20px">
+        <div>
           <SeoHeader />
           <div>
             <header className="header">
@@ -177,7 +176,7 @@ class Header extends Component {
               </ul>
             </header>
           </div>
-        </Fade>
+        </div>
       </div>
     );
   }

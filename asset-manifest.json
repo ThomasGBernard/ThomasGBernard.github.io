@@ -1,16 +1,16 @@
 {
   "files": {
-    "main.css": "/static/css/main.aa6a9735.chunk.css",
-    "main.js": "/static/js/main.1755fe55.chunk.js",
-    "main.js.map": "/static/js/main.1755fe55.chunk.js.map",
+    "main.css": "/static/css/main.d9c4ff87.chunk.css",
+    "main.js": "/static/js/main.1b6ee562.chunk.js",
+    "main.js.map": "/static/js/main.1b6ee562.chunk.js.map",
     "runtime-main.js": "/static/js/runtime-main.2781e2dc.js",
     "runtime-main.js.map": "/static/js/runtime-main.2781e2dc.js.map",
-    "static/js/2.8acf8dc6.chunk.js": "/static/js/2.8acf8dc6.chunk.js",
-    "static/js/2.8acf8dc6.chunk.js.map": "/static/js/2.8acf8dc6.chunk.js.map",
+    "static/js/2.02b7e3e3.chunk.js": "/static/js/2.02b7e3e3.chunk.js",
+    "static/js/2.02b7e3e3.chunk.js.map": "/static/js/2.02b7e3e3.chunk.js.map",
     "index.html": "/index.html",
-    "precache-manifest.881a580e039785e5a4d20cb7ce0163c4.js": "/precache-manifest.881a580e039785e5a4d20cb7ce0163c4.js",
+    "precache-manifest.8d165fb5348f52deea1af141b7870f58.js": "/precache-manifest.8d165fb5348f52deea1af141b7870f58.js",
     "service-worker.js": "/service-worker.js",
-    "static/css/main.aa6a9735.chunk.css.map": "/static/css/main.aa6a9735.chunk.css.map",
+    "static/css/main.d9c4ff87.chunk.css.map": "/static/css/main.d9c4ff87.chunk.css.map",
     "static/media/3d_geoacademy_logo.png": "/static/media/3d_geoacademy_logo.fc5756cf.png",
     "static/media/index.css": "/static/media/Montserrat-Regular.ee653992.ttf",
     "static/media/Curriculum_Thomas_Bernard.pdf": "/static/media/Curriculum_Thomas_Bernard.30fba240.pdf",
@@ -86,8 +86,8 @@
   },
   "entrypoints": [
     "static/js/runtime-main.2781e2dc.js",
-    "static/js/2.8acf8dc6.chunk.js",
-    "static/css/main.aa6a9735.chunk.css",
-    "static/js/main.1755fe55.chunk.js"
+    "static/js/2.02b7e3e3.chunk.js",
+    "static/css/main.d9c4ff87.chunk.css",
+    "static/js/main.1b6ee562.chunk.js"
   ]
 }

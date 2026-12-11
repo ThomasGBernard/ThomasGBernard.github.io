@@ -1,6 +1,6 @@
 {
   "files": {
-    "main.css": "/static/css/main.6b2acdf3.chunk.css",
+    "main.css": "/static/css/main.02e01e9f.chunk.css",
     "main.js": "/static/js/main.ca3f8193.chunk.js",
     "main.js.map": "/static/js/main.ca3f8193.chunk.js.map",
     "runtime-main.js": "/static/js/runtime-main.2781e2dc.js",
@@ -8,9 +8,9 @@
     "static/js/2.2d22dc54.chunk.js": "/static/js/2.2d22dc54.chunk.js",
     "static/js/2.2d22dc54.chunk.js.map": "/static/js/2.2d22dc54.chunk.js.map",
     "index.html": "/index.html",
-    "precache-manifest.805dc3f0d00651523c019a59d81cf955.js": "/precache-manifest.805dc3f0d00651523c019a59d81cf955.js",
+    "precache-manifest.35d8b81fa833359c6a6321196f479bc0.js": "/precache-manifest.35d8b81fa833359c6a6321196f479bc0.js",
     "service-worker.js": "/service-worker.js",
-    "static/css/main.6b2acdf3.chunk.css.map": "/static/css/main.6b2acdf3.chunk.css.map",
+    "static/css/main.02e01e9f.chunk.css.map": "/static/css/main.02e01e9f.chunk.css.map",
     "static/media/3d_geoacademy_logo.png": "/static/media/3d_geoacademy_logo.fc5756cf.png",
     "static/media/index.css": "/static/media/Montserrat-Regular.ee653992.ttf",
     "static/media/Curriculum_Thomas_Bernard.pdf": "/static/media/Curriculum_Thomas_Bernard.30fba240.pdf",
@@ -87,7 +87,7 @@
   "entrypoints": [
     "static/js/runtime-main.2781e2dc.js",
     "static/js/2.2d22dc54.chunk.js",
-    "static/css/main.6b2acdf3.chunk.css",
+    "static/css/main.02e01e9f.chunk.css",
     "static/js/main.ca3f8193.chunk.js"
   ]
 }

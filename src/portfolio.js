@@ -300,12 +300,10 @@ const experience = {
           duration: "Jun 2026 - Jul 2026",
           location: "Trento, TN, Italy",
           description: [
-            "Project: Hydraulic Compatibility Assessment (VCI) for an agrivoltaic park.\n",
-            "Description: Consultancy assignment assessing the flood safety of a solar park covering nearly 25 hectares, in strict compliance with the regulations of the Flood Risk Management Plan (PGRA).\n",
-            "Key Deliverables:\n",
-            "• Hydrodynamic Modeling: Two-dimensional simulation (using HEC-RAS) of 100-year flood events (TR 100 scenario) to map water levels and flow velocities.\n",
-            "• Compliance and safety: Determination of the hydraulic safety elevation for the equipment.\n",
-            "• Technical documentation: Preparation of engineering reports (hydrological and hydraulic reports) to demonstrate hydraulic invariance and the absence of any increase in hydraulic hazard for neighboring areas.\n",
+            "Flood compatibility assessment (VCI) for a 25 ha agrivoltaic park, under the Flood Risk Management Plan (PGRA).",
+            "• Coupled 1D/2D modelling (HEC-RAS) of the 100-year flood: water levels and flow velocities",
+            "• Hydraulic safety elevation for the equipment",
+            "• Hydrological and hydraulic reports, including hydraulic invariance",
             "Outcome: favourable opinion from the Eastern Alps District Basin Authority.",
           ],
           color: "#000000",
@@ -366,11 +364,12 @@ const about = {
   title: "About",
   subtitle: "Alpine geomorphologist, PhD",
   description:
-    "Rivers move. On the Po, the riverbed has dropped by more than 6 metres in places, leaving bridge foundations exposed, because sediment was left out of the picture. I spent eight years studying how rivers and slopes move: a PhD in Rennes on repeat lidar and 2D hydraulics, lidar processing at Géosciences Rennes, then a post-doc in Trento on the morphodynamics of gravel-bed rivers. In 2026 my first hydraulic compatibility study received a favourable opinion from the Eastern Alps District Basin Authority. Today I help basin authorities, river managers, local administrations and engineering firms measure and model flood, erosion and landslide hazards before they act.",
+    "Rivers and mountains are never finished. Floods rework gravel bars, slopes give way, channels shift, and the people who live and build nearby have to deal with the result. Understanding these movements has driven my work for eight years: a PhD in Rennes on repeat lidar and 2D hydraulics, lidar processing at Géosciences Rennes, then a post-doc in Trento on gravel-bed rivers.\n\nI care about three things. Models that inform real decisions about land and rivers. Methods I understand and can explain, with their uncertainty, so no result comes out of a black box. And rivers given back room to move, because a living river is often a safer one.",
   languagesText:
     "Based in Trento, working in English, French and Italian for river and mountain projects in Italy, France and Switzerland.",
   experienceTitle: "Experience",
   educationTitle: "Education",
+  trainingTitle: "Training",
 };
 
 // Projects Page

@@ -2,15 +2,13 @@ import React from "react";
 import Header from "../../components/header/Header";
 import Footer from "../../components/footer/Footer";
 import TopButton from "../../components/topButton/TopButton";
-import ExperienceCard from "../../components/experienceCard/ExperienceCard.js";
-import Educations from "../../containers/education/Educations";
-import Certifications from "../../containers/certifications/Certifications";
+import AboutCard from "./AboutCard";
 import "../experience/Experience.css";
-import "../../containers/experienceAccordion/ExperienceAccordion.css";
 import "./About.css";
 import {
   about,
   experience,
+  degrees,
   certifications,
   contactPageData,
 } from "../../portfolio.js";
@@ -22,9 +20,13 @@ const aboutBackground = require("../../assets/images/experience_mountain_web.jpg
 const profileImagePath = contactPageData.contactSection.profile_image_path;
 const profileImage = require(`../../assets/images/${profileImagePath}`);
 
+const logoFor = (fileName) =>
+  fileName ? require(`../../assets/images/${fileName}`) : null;
+
 export default function About(props) {
   const theme = props.theme;
   const work = experience.sections.flatMap((s) => s.experiences);
+  const training = certifications.certifications;
   return (
     <div className="experience-main">
       <Header theme={theme} />
@@ -67,30 +69,72 @@ export default function About(props) {
       </div>
 
       {/* ================= EXPERIENCE ================= */}
-      <div className="about-section" id="experience">
+      <section className="about-section" id="experience">
         <h2 className="about-section-title" style={{ color: theme.text }}>
           {about.experienceTitle}
         </h2>
-        <div className="experience-accord">
-          {work.map((exp, index) => (
-            <ExperienceCard
+        <div className="about-card-list-wrap">
+          {work.map((exp) => (
+            <AboutCard
               key={exp.title + exp.duration}
-              index={index}
-              totalCards={work.length}
-              experience={exp}
+              title={exp.title}
+              organisation={exp.company}
+              organisationUrl={exp.company_url}
+              duration={exp.duration}
+              location={exp.location}
+              logo={logoFor(exp.logo_path)}
+              icon="fas fa-solar-panel"
+              lines={exp.description}
               theme={theme}
             />
           ))}
         </div>
-      </div>
+      </section>
 
       {/* ================= EDUCATION ================= */}
-      <div className="about-section" id="education">
-        <Educations theme={theme} title={about.educationTitle} />
-        {certifications.certifications.length > 0 && (
-          <Certifications theme={theme} />
-        )}
-      </div>
+      <section className="about-section" id="education">
+        <h2 className="about-section-title" style={{ color: theme.text }}>
+          {about.educationTitle}
+        </h2>
+        <div className="about-card-list-wrap">
+          {degrees.degrees.map((degree) => (
+            <AboutCard
+              key={degree.title}
+              title={degree.title}
+              organisation={degree.subtitle.trim()}
+              organisationUrl={degree.website_link}
+              duration={degree.duration}
+              logo={logoFor(degree.logo_path)}
+              logoAlt={degree.alt_name}
+              lines={degree.descriptions}
+              theme={theme}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* ================= TRAINING ================= */}
+      {training.length > 0 && (
+        <section className="about-section" id="training">
+          <h2 className="about-section-title" style={{ color: theme.text }}>
+            {about.trainingTitle}
+          </h2>
+          <div className="about-card-list-wrap">
+            {training.map((cert) => (
+              <AboutCard
+                key={cert.title}
+                title={cert.title}
+                organisation={cert.subtitle.replace(/^-\s*/, "")}
+                organisationUrl={cert.certificate_link}
+                logo={logoFor(cert.logo_path)}
+                logoAlt={cert.alt_name}
+                lines={[]}
+                theme={theme}
+              />
+            ))}
+          </div>
+        </section>
+      )}
 
       <Footer theme={theme} />
       <TopButton theme={theme} />

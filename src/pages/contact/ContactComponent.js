@@ -54,14 +54,16 @@ class Contact extends Component {
                   {ContactData["description"]}
                 </p>
                 <SocialMedia theme={theme} />
-                <div className="resume-btn-div">
-                  <Button
-                    text={t("Download my resume (PDF)")}
-                    href={greeting.resumeLink}
-                    newTab={true}
-                    theme={theme}
-                  />
-                </div>
+                {greeting.resumeLink && (
+                  <div className="resume-btn-div">
+                    <Button
+                      text={t("Download my resume (PDF)")}
+                      href={greeting.resumeLink}
+                      newTab={true}
+                      theme={theme}
+                    />
+                  </div>
+                )}
               </div>
             </div>
           </Fade>

@@ -33,7 +33,7 @@ const greeting = {
     languagesLine: "I work in English, French and Italian",
   },
   // PDF stored in public/ so it is served at the root of the site
-  resumeLink: "/Thomas_Bernard_Resume.pdf",
+  resumeLink: "", // hidden until the PDF is updated
   portfolio_repository:
     "https://github.com/ThomasGBernard/ThomasGBernard.github.io",
   githubProfile: "https://github.com/ThomasGBernard",
@@ -283,7 +283,7 @@ const experience = {
   title: "Experience",
   subtitle: "Research and professional experience",
   description:
-    "I started in research at the University of Rennes, where I completed a PhD on repeat airborne lidar and hydraulic simulation, then worked as a geospatial and lidar data specialist. As a post-doctoral researcher in hydromorphology at the University of Trento, I managed an applied research project on river morphodynamics. In 2026 I carried out 2D flood modelling for a hydraulic compatibility assessment with Vesta Energy. I now bring that science to natural hazard, river and mountain projects across the Alps.",
+    "I started in research at the University of Rennes, where I completed a PhD on repeat airborne lidar and hydraulic simulation, then worked as a geospatial and lidar data specialist. As a post-doctoral researcher in hydromorphology at the University of Trento, I managed an applied research project on river morphodynamics. In 2026 I carried out 2D flood modelling for the hydraulic compatibility assessment of a renewable energy project. I now bring that science to natural hazard, river and mountain projects across the Alps.",
   header_image_path: "experience.svg",
   heroImageAlt: "Alpine mountain panorama",
   heroImageCaption: "", // e.g. "Dolomites, Italy" (shown in the banner corner)
@@ -294,13 +294,13 @@ const experience = {
       experiences: [
         {
           title: "Hydraulic modelling consultant",
-          company: "Vesta Energy srl",
+          company: "Client in the renewable energy sector",
           company_url: "",
-          logo_path: "vesta_energy.jpg",
+          logo_path: "",
           duration: "Jun 2026 - Jul 2026",
           location: "Trento, TN, Italy",
           description: [
-            "Project: Hydraulic Compatibility Assessment (VCI) for a 23.6 MWp agrivoltaic park.\n",
+            "Project: Hydraulic Compatibility Assessment (VCI) for an agrivoltaic park.\n",
             "Description: Consultancy assignment assessing the flood safety of a solar park covering nearly 25 hectares, in strict compliance with the regulations of the Flood Risk Management Plan (PGRA).\n",
             "Key Deliverables:\n",
             "• Hydrodynamic Modeling: Two-dimensional simulation (using HEC-RAS) of 100-year flood events (TR 100 scenario) to map water levels and flow velocities.\n",

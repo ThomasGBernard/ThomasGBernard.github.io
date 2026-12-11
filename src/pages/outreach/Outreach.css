@@ -22,11 +22,46 @@
   box-sizing: border-box;
 }
 
-/* Liste des cartes d'événements/conférences */
+/* Conferences: compact list, one row per event */
 .outreach-list {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
+  list-style: none;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.outreach-item {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding: 12px 0;
+}
+
+.outreach-item:last-child {
+  border-bottom: none !important;
+}
+
+.outreach-date {
+  font-size: 0.9rem;
+}
+
+.outreach-event {
+  margin: 0 0 2px 0;
+  font-size: 1.05rem;
+}
+
+.outreach-talk {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+  .outreach-item {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
 }
 
 /* Style de base et animation de transition pour les miniatures BD */

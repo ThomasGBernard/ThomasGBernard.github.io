@@ -162,3 +162,18 @@
     padding: 6px 10px;
   }
 }
+
+/* Phones: running text reads better left-aligned */
+@media (max-width: 768px) {
+  .highlights-header,
+  .highlights-subheader,
+  .highlights-also {
+    text-align: left;
+  }
+}
+
+@media (max-width: 768px) {
+  .highlights-flow {
+    justify-content: flex-start;
+  }
+}

@@ -171,3 +171,11 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Phones: running text reads better left-aligned */
+@media (max-width: 768px) {
+  .work-header,
+  .work-subheader {
+    text-align: left;
+  }
+}

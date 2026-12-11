@@ -81,3 +81,12 @@
     font-size: 36px;
   }
 }
+
+/* Phones: running text reads better left-aligned */
+@media (max-width: 768px) {
+  .whyme-header,
+  .whyme-subheader,
+  .whyme-credentials {
+    text-align: left;
+  }
+}

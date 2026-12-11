@@ -22,7 +22,8 @@ function initialService(search) {
   return match ? match.title : "";
 }
 
-export default function WorkWithMe(props) {
+// The form itself, also shown on the Contact page
+export function EnquiryForm(props) {
   const theme = props.theme;
   const [fields, setFields] = useState({
     name: "",
@@ -91,6 +92,161 @@ export default function WorkWithMe(props) {
   )}`;
 
   return (
+    <>
+      {status === "sent" ? (
+        <div
+          className="wwm-card wwm-success"
+          style={{ backgroundColor: theme.compImgHighlight }}
+        >
+          <h2 style={{ color: theme.text }}>{workWithMe.successTitle}</h2>
+          <p style={{ color: theme.secondaryText }}>{workWithMe.successText}</p>
+          <Link to="/services" style={{ color: theme.imageHighlight }}>
+            {t("Back to services →")}
+          </Link>
+        </div>
+      ) : (
+        <form
+          className="wwm-card"
+          style={{ backgroundColor: theme.compImgHighlight }}
+          onSubmit={onSubmit}
+        >
+          <div className="wwm-row">
+            <label style={{ color: theme.text }}>
+              {t("Name *")}
+              <input
+                type="text"
+                required
+                autoComplete="name"
+                value={fields.name}
+                onChange={update("name")}
+                style={inputStyle}
+              />
+            </label>
+            <label style={{ color: theme.text }}>
+              {t("Email *")}
+              <input
+                type="email"
+                required
+                autoComplete="email"
+                value={fields.email}
+                onChange={update("email")}
+                style={inputStyle}
+              />
+            </label>
+          </div>
+
+          <label style={{ color: theme.text }}>
+            {t("Company / organisation")}
+            <input
+              type="text"
+              autoComplete="organization"
+              value={fields.organisation}
+              onChange={update("organisation")}
+              style={inputStyle}
+            />
+          </label>
+
+          <label style={{ color: theme.text }}>
+            {t("Service you are interested in *")}
+            <select
+              required
+              value={fields.service}
+              onChange={update("service")}
+              style={inputStyle}
+            >
+              <option value="" disabled>
+                {t("Choose a service")}
+              </option>
+              {serviceOptions.map((opt) => (
+                <option key={opt} value={opt}>
+                  {opt}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label style={{ color: theme.text }}>
+            {t("Message *")}
+            <textarea
+              required
+              rows={7}
+              placeholder={t(
+                "Your site or dataset, what you need to find out, and any deadline."
+              )}
+              value={fields.message}
+              onChange={update("message")}
+              style={inputStyle}
+            />
+          </label>
+
+          {/* Spam trap: hidden from people, filled in by bots */}
+          <input
+            type="text"
+            name="_honey"
+            className="wwm-honey"
+            tabIndex="-1"
+            autoComplete="off"
+            value={fields._honey}
+            onChange={update("_honey")}
+          />
+
+          <label className="wwm-consent" style={{ color: theme.secondaryText }}>
+            <input
+              type="checkbox"
+              required
+              checked={fields.consent}
+              onChange={update("consent")}
+            />
+            <span>
+              {workWithMe.privacyNote}{" "}
+              <Link to="/legal" style={{ color: theme.imageHighlight }}>
+                {t("Terms & Privacy")}
+              </Link>
+            </span>
+          </label>
+
+          {status === "error" && (
+            <p className="wwm-error" role="alert">
+              {t(
+                "Sorry, the message could not be sent. Please try again, or write to me directly at"
+              )}{" "}
+              <a href={mailto}>{workWithMe.email}</a>.
+              {serverMessage && (
+                <span className="wwm-error-detail">
+                  {t("Details:")} {serverMessage}
+                </span>
+              )}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            className="main-button wwm-submit"
+            disabled={status === "sending"}
+            style={{
+              color: theme.body,
+              backgroundColor: theme.text,
+              border: `solid 1px ${theme.text}`,
+            }}
+          >
+            {status === "sending" ? t("Sending…") : t("Send message")}
+          </button>
+
+          <p className="wwm-alt" style={{ color: theme.secondaryText }}>
+            {t("Prefer email? Write to")}{" "}
+            <a href={mailto} style={{ color: theme.imageHighlight }}>
+              {workWithMe.email}
+            </a>
+          </p>
+        </form>
+      )}
+    </>
+  );
+}
+
+export default function WorkWithMe(props) {
+  const theme = props.theme;
+  return (
     <div className="wwm-main">
       <Header theme={theme} />
       <div className="wwm-body">
@@ -100,159 +256,7 @@ export default function WorkWithMe(props) {
         <p className="wwm-intro" style={{ color: theme.secondaryText }}>
           {workWithMe.description}
         </p>
-
-        {status === "sent" ? (
-          <div
-            className="wwm-card wwm-success"
-            style={{ backgroundColor: theme.compImgHighlight }}
-          >
-            <h2 style={{ color: theme.text }}>{workWithMe.successTitle}</h2>
-            <p style={{ color: theme.secondaryText }}>
-              {workWithMe.successText}
-            </p>
-            <Link to="/services" style={{ color: theme.imageHighlight }}>
-              {t("Back to services →")}
-            </Link>
-          </div>
-        ) : (
-          <form
-            className="wwm-card"
-            style={{ backgroundColor: theme.compImgHighlight }}
-            onSubmit={onSubmit}
-          >
-            <div className="wwm-row">
-              <label style={{ color: theme.text }}>
-                {t("Name *")}
-                <input
-                  type="text"
-                  required
-                  autoComplete="name"
-                  value={fields.name}
-                  onChange={update("name")}
-                  style={inputStyle}
-                />
-              </label>
-              <label style={{ color: theme.text }}>
-                {t("Email *")}
-                <input
-                  type="email"
-                  required
-                  autoComplete="email"
-                  value={fields.email}
-                  onChange={update("email")}
-                  style={inputStyle}
-                />
-              </label>
-            </div>
-
-            <label style={{ color: theme.text }}>
-              {t("Company / organisation")}
-              <input
-                type="text"
-                autoComplete="organization"
-                value={fields.organisation}
-                onChange={update("organisation")}
-                style={inputStyle}
-              />
-            </label>
-
-            <label style={{ color: theme.text }}>
-              {t("Service you are interested in *")}
-              <select
-                required
-                value={fields.service}
-                onChange={update("service")}
-                style={inputStyle}
-              >
-                <option value="" disabled>
-                  {t("Choose a service")}
-                </option>
-                {serviceOptions.map((opt) => (
-                  <option key={opt} value={opt}>
-                    {opt}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label style={{ color: theme.text }}>
-              {t("Message *")}
-              <textarea
-                required
-                rows={7}
-                placeholder={t(
-                  "Your site or dataset, what you need to find out, and any deadline."
-                )}
-                value={fields.message}
-                onChange={update("message")}
-                style={inputStyle}
-              />
-            </label>
-
-            {/* Spam trap: hidden from people, filled in by bots */}
-            <input
-              type="text"
-              name="_honey"
-              className="wwm-honey"
-              tabIndex="-1"
-              autoComplete="off"
-              value={fields._honey}
-              onChange={update("_honey")}
-            />
-
-            <label
-              className="wwm-consent"
-              style={{ color: theme.secondaryText }}
-            >
-              <input
-                type="checkbox"
-                required
-                checked={fields.consent}
-                onChange={update("consent")}
-              />
-              <span>
-                {workWithMe.privacyNote}{" "}
-                <Link to="/legal" style={{ color: theme.imageHighlight }}>
-                  {t("Terms & Privacy")}
-                </Link>
-              </span>
-            </label>
-
-            {status === "error" && (
-              <p className="wwm-error" role="alert">
-                {t(
-                  "Sorry, the message could not be sent. Please try again, or write to me directly at"
-                )}{" "}
-                <a href={mailto}>{workWithMe.email}</a>.
-                {serverMessage && (
-                  <span className="wwm-error-detail">
-                    {t("Details:")} {serverMessage}
-                  </span>
-                )}
-              </p>
-            )}
-
-            <button
-              type="submit"
-              className="main-button wwm-submit"
-              disabled={status === "sending"}
-              style={{
-                color: theme.body,
-                backgroundColor: theme.text,
-                border: `solid 1px ${theme.text}`,
-              }}
-            >
-              {status === "sending" ? t("Sending…") : t("Send message")}
-            </button>
-
-            <p className="wwm-alt" style={{ color: theme.secondaryText }}>
-              {t("Prefer email? Write to")}{" "}
-              <a href={mailto} style={{ color: theme.imageHighlight }}>
-                {workWithMe.email}
-              </a>
-            </p>
-          </form>
-        )}
+        <EnquiryForm theme={theme} location={props.location} />
       </div>
       <Footer theme={theme} />
       <TopButton theme={theme} />

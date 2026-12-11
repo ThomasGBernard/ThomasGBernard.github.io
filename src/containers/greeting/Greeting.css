@@ -198,3 +198,35 @@
     width: auto;
   }
 }
+
+/* Phones: left-aligned text, field photo first so it shows on the first screen */
+@media (max-width: 768px) {
+  .greeting-hero {
+    gap: 20px;
+    padding-top: 22px;
+  }
+  .greeting-hero > .greeting-portrait {
+    order: -1;
+    width: 100%;
+    max-width: none;
+    height: 180px;
+    object-fit: cover;
+    object-position: center 35%;
+    box-sizing: border-box;
+  }
+  .greeting-text,
+  .greeting-overline,
+  .greeting-text-p,
+  .greeting-international {
+    text-align: left;
+  }
+  .button-greeting-div {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  .greeting-text {
+    font-size: 27px;
+  }
+}

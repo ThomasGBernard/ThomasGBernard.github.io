@@ -188,9 +188,29 @@
   }
 }
 
-/* Phones: logo, button and menu icon must fit on one line */
+/* Below the desktop menu: logo, button and menu icon share one line,
+   the collapsed menu takes the full width underneath */
+@media (max-width: 68.99em) {
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .header .logo {
+    margin: 0 auto 0 0;
+  }
+  .header .header-cta-mobile {
+    margin-top: 0;
+  }
+  .header .menu {
+    width: 100%;
+  }
+}
+
+/* Phones: tighter spacing so the line also fits on narrow screens */
 @media (max-width: 600px) {
   .header {
+    width: 100%;
     max-width: 100%;
     padding: 16px 12px;
     box-sizing: border-box;
@@ -207,5 +227,22 @@
   .header .header-cta-mobile {
     padding: 8px 11px;
     font-size: 14px;
+  }
+}
+
+@media (max-width: 400px) {
+  .header {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .header .logo {
+    font-size: 1em;
+  }
+  .header .menu-icon {
+    padding: 28px 4px 28px 10px;
+  }
+  .header .header-cta-mobile {
+    padding: 7px 8px;
+    font-size: 13px;
   }
 }

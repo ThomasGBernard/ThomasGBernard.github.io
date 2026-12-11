@@ -22,6 +22,11 @@
   gap: 40px;
 }
 
+/* same title size as the Services and Portfolio pages */
+.about-hero .experience-heading-text {
+  font-size: 44px;
+}
+
 .about-hero .experience-heading-text-div {
   flex: 1;
   max-width: none;
@@ -177,6 +182,9 @@
 }
 
 @media (max-width: 768px) {
+  .about-hero .experience-heading-text {
+    font-size: 32px;
+  }
   .about-hero {
     padding-right: 22px;
     background-image: linear-gradient(

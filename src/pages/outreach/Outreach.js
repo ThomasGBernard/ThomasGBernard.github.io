@@ -53,63 +53,33 @@ export function OutreachContent(props) {
         </Fade>
 
         {/* ================= SECTION 1 : CONFÉRENCES ================= */}
-        <div className="outreach-list">
-          {outreach.data.map((item) => {
-            return (
-              <Fade bottom duration={1000} distance="20px" key={item.id}>
-                <div
-                  style={{
-                    backgroundColor: theme.compImgHighlight,
-                    borderRadius: "8px",
-                    padding: "20px",
-                    marginBottom: "20px",
-                    borderLeft: `5px solid ${theme.highlight}`,
-                  }}
+        <ul className="outreach-list">
+          {outreach.data.map((item) => (
+            <li
+              className="outreach-item"
+              key={item.id}
+              style={{ borderBottom: `1px solid ${theme.highlight}` }}
+            >
+              <span
+                className="outreach-date"
+                style={{ color: theme.secondaryText }}
+              >
+                {item.event_date}
+              </span>
+              <div>
+                <h3 className="outreach-event" style={{ color: theme.text }}>
+                  {item.title}
+                </h3>
+                <p
+                  className="outreach-talk"
+                  style={{ color: theme.secondaryText }}
                 >
-                  <span
-                    style={{
-                      color: theme.imageHighlight || theme.text,
-                      fontWeight: "bold",
-                      fontSize: "0.9rem",
-                    }}
-                  >
-                    {item.event_date}
-                  </span>
-                  <h3
-                    style={{
-                      color: theme.text,
-                      marginTop: "5px",
-                      marginBottom: "5px",
-                    }}
-                  >
-                    {item.title}
-                  </h3>
-                  <h4
-                    style={{
-                      color: theme.text,
-                      fontWeight: "500",
-                      fontSize: "1rem",
-                      marginBottom: "10px",
-                      fontStyle: "italic",
-                    }}
-                  >
-                    {item.subtitle}
-                  </h4>
-                  <p
-                    style={{
-                      color: theme.secondaryText,
-                      fontSize: "0.95rem",
-                      lineHeight: "1.5",
-                      margin: 0,
-                    }}
-                  >
-                    {item.text}
-                  </p>
-                </div>
-              </Fade>
-            );
-          })}
-        </div>
+                  {item.subtitle}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
         {/* ================= SECTION 2 : BANDE DESSINÉE ================= */}
         {comicProject && (
           <div style={{ marginTop: "60px", marginBottom: "60px" }}>

@@ -1,11 +1,26 @@
 /* Portfolio page: projects (toolbox case studies), research, outreach */
 .portfolio-body-div {
   max-width: 1300px;
+  font-family: "Google Sans Regular";
+}
+
+.portfolio-body-div h1,
+.portfolio-body-div h2,
+.portfolio-body-div h3 {
+  font-family: "Google Sans Medium";
+  font-weight: 400;
 }
 
 .portfolio-title {
   text-align: center;
+  font-size: 44px;
   margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+  .portfolio-title {
+    font-size: 32px;
+  }
 }
 
 .portfolio-intro {
@@ -261,5 +276,21 @@
 @media (max-width: 768px) {
   .portfolio-stats-figures {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Phones: running text reads better left-aligned */
+@media (max-width: 768px) {
+  .portfolio-title,
+  .portfolio-intro,
+  .portfolio-section-intro,
+  .portfolio-body-div .pub-section-title {
+    text-align: left;
+  }
+}
+
+@media (max-width: 768px) {
+  .portfolio-jump {
+    justify-content: flex-start;
   }
 }

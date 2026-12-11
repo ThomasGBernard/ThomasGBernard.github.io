@@ -192,3 +192,14 @@
     text-align: center;
   }
 }
+
+/* Enquiry form under the introduction */
+.basic-contact .contact-form {
+  margin-bottom: 60px;
+}
+
+@media (max-width: 768px) {
+  .basic-contact .contact-form {
+    padding: 0;
+  }
+}

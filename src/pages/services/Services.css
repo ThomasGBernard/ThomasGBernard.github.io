@@ -25,7 +25,7 @@
 
 .services-title {
   text-align: center;
-  font-size: 48px;
+  font-size: 44px;
   font-family: "Google Sans Medium";
   font-weight: 400;
   margin-bottom: 10px;
@@ -346,5 +346,16 @@
 @media (max-width: 900px) {
   .services-standalone-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Phones: running text reads better left-aligned */
+@media (max-width: 768px) {
+  .services-title,
+  .services-subtitle,
+  .services-headline,
+  .services-area,
+  .services-section-title {
+    text-align: left;
   }
 }

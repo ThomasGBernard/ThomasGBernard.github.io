@@ -300,10 +300,10 @@ const experience = {
           duration: "Jun 2026 - Jul 2026",
           location: "Trento, TN, Italy",
           description: [
-            "Flood compatibility assessment (VCI) for a 25 ha agrivoltaic park, under the Flood Risk Management Plan (PGRA).",
+            "Flood compatibility assessment (VCI) for a 25 ha solar park, under the Flood Risk Management Plan (PGRA).",
             "• Coupled 1D/2D modelling (HEC-RAS) of the 100-year flood: water levels and flow velocities",
             "• Hydraulic safety elevation for the equipment",
-            "• Hydrological and hydraulic reports, including hydraulic invariance",
+            "• Hydrological and hydraulic reports",
             "Outcome: favourable opinion from the Eastern Alps District Basin Authority.",
           ],
           color: "#000000",

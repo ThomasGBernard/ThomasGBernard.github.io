@@ -268,12 +268,31 @@ const degrees = {
 const certifications = {
   certifications: [
     {
+      title: "Bootcamp IA",
+      subtitle: "- Audeon (online bootcamp)",
+      duration: "Nov 2026",
+      logo_path: "Logo_Audeon.png",
+      certificate_link: "https://audeon.fr/",
+      alt_name: "Audeon",
+      color_code: "#030f3899",
+      descriptions: [
+        "• Four-week online bootcamp led by Eliott Meunier, with 16 live sessions.",
+        "• Building a structured “AI second brain”: organised context, custom AI agents and reusable skills, and automations.",
+        "• Applied to my own workflow: AI-assisted project follow-up, literature notes and report drafting.",
+      ],
+    },
+    {
       title: "3D data processing with Machine & Deep Learning",
       subtitle: "- Dr. Florent Poux (in progress)",
+      duration: "Since May 2026",
       logo_path: "3d_geoacademy_logo.png",
       certificate_link: "https://learngeodata.eu/",
       alt_name: "Dr. Florent Poux",
       color_code: "#030f3899",
+      descriptions: [
+        "• Online 3D AI Architect programme of the 3D Geodata Academy, created by Dr. Florent Poux (author of “3D Data Science with Python”, O'Reilly, 2025).",
+        "• Machine learning and deep learning applied to 3D point clouds and lidar: processing, segmentation and classification in Python.",
+      ],
     },
   ],
 };

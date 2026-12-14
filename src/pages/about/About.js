@@ -126,9 +126,10 @@ export default function About(props) {
                 title={cert.title}
                 organisation={cert.subtitle.replace(/^-\s*/, "")}
                 organisationUrl={cert.certificate_link}
+                duration={cert.duration}
                 logo={logoFor(cert.logo_path)}
                 logoAlt={cert.alt_name}
-                lines={[]}
+                lines={cert.descriptions || []}
                 theme={theme}
               />
             ))}

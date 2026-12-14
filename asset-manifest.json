@@ -1,14 +1,14 @@
 {
   "files": {
     "main.css": "/static/css/main.02e01e9f.chunk.css",
-    "main.js": "/static/js/main.0d055266.chunk.js",
-    "main.js.map": "/static/js/main.0d055266.chunk.js.map",
+    "main.js": "/static/js/main.f2c625a2.chunk.js",
+    "main.js.map": "/static/js/main.f2c625a2.chunk.js.map",
     "runtime-main.js": "/static/js/runtime-main.2781e2dc.js",
     "runtime-main.js.map": "/static/js/runtime-main.2781e2dc.js.map",
-    "static/js/2.2d22dc54.chunk.js": "/static/js/2.2d22dc54.chunk.js",
-    "static/js/2.2d22dc54.chunk.js.map": "/static/js/2.2d22dc54.chunk.js.map",
+    "static/js/2.d706bc04.chunk.js": "/static/js/2.d706bc04.chunk.js",
+    "static/js/2.d706bc04.chunk.js.map": "/static/js/2.d706bc04.chunk.js.map",
     "index.html": "/index.html",
-    "precache-manifest.ce3c9905d55448ec2d6842267e98b32f.js": "/precache-manifest.ce3c9905d55448ec2d6842267e98b32f.js",
+    "precache-manifest.b3d5a8bc0ed432a8a9ce9d6413e0c50b.js": "/precache-manifest.b3d5a8bc0ed432a8a9ce9d6413e0c50b.js",
     "service-worker.js": "/service-worker.js",
     "static/css/main.02e01e9f.chunk.css.map": "/static/css/main.02e01e9f.chunk.css.map",
     "static/media/3d_geoacademy_logo.png": "/static/media/3d_geoacademy_logo.fc5756cf.png",
@@ -86,8 +86,8 @@
   },
   "entrypoints": [
     "static/js/runtime-main.2781e2dc.js",
-    "static/js/2.2d22dc54.chunk.js",
+    "static/js/2.d706bc04.chunk.js",
     "static/css/main.02e01e9f.chunk.css",
-    "static/js/main.0d055266.chunk.js"
+    "static/js/main.f2c625a2.chunk.js"
   ]
 }
